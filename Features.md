@@ -79,6 +79,19 @@ Photos are converted to JPEG, at most 640 px.
 - **Share your live location** with contacts or a group for 15 min, 1 h or 8 h. It is never saved, and stops when you leave the game.
 - **Saved places** with colors; edit them, forward one to a chat. Tap **"Go here"** and an arrow and distance show in the game HUD, plus a **beam of light** in the world (only within render distance).
 
+### scroll.in *(the server's public photo feed)*
+Share the best photos you took with **everyone on the server**.
+- **Feed:** the newest posts first. Each post shows the photo, the author's **Minecraft name** (never the phone number), the caption, likes and comments.
+- **Post:** tap **+ Post**, choose a photo from your gallery, write a caption (up to 256 characters) and post. By default only photos **taken with the Camera** can be posted
+  (the server owner can also allow pictures from the computer). Each photo can be posted once. A post **never says where the photo was taken**.
+- **Like** (tap the heart again to undo) and **comment** (up to 150 characters). You get a notice when someone likes or comments on your photo.
+- **Profiles:** tap a name to see all of that player's posts. Your own profile is the round picture next to **+ Post**.
+- **"⋮" menu** on every post: **Delete post** on yours (the photo stays in your gallery), **Report** on others'. A reported post disappears from your feed right away and goes to the
+  server admins. You can delete your own comments, and any comment on your own posts.
+- Deleting the photo from your gallery also removes its post.
+- If you blocked someone (or they blocked you), you don't see each other's posts or comments.
+- The server owner can turn scroll.in off; then the icon doesn't show. Limits: up to 10 posts a day by default; comments have a rate limit.
+
 ### Settings
 Style, accent color, navigation, highlight and cursor, sounds, notifications, privacy and the shortcut key. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
 
@@ -92,7 +105,3 @@ Four styles, each with its own sounds: **Classic** (2009), **Aero** (2012), **Mi
 ## Languages
 
 English, Português, Español, Français, Deutsch and Русский; the phone follows your game language. Translations other than English and Portuguese were made with AI help and may have mistakes. Corrections are welcome (open an issue on GitHub).
-
-## Coming in 1.4
-
-**Coming in 1.4: scroll.in** (details later).

@@ -1,13 +1,16 @@
 # Commands and Permissions
 
-HandyPhone has one command, `/handyphone`, with four subcommands. They are **moderation tools** for server staff; players have no commands
-(everything else happens inside the phone).
+HandyPhone has one command, `/handyphone`. Its subcommands are **moderation tools** for server staff; players have no commands
+(everything else happens inside the phone). The first four act on a player's phone; the last three act on **scroll.in**, the public photo feed (new in 1.4).
 
 ```
 /handyphone mute <player> [minutes]
 /handyphone unmute <player>
 /handyphone info <player>
 /handyphone wipe <player>
+/handyphone post remove <id>
+/handyphone reports
+/handyphone reports dismiss <id>
 ```
 
 ## Who can use them
@@ -28,7 +31,8 @@ Granting it on Paper (example with LuckPerms): `lp user <name> permission set ha
 The player must **already have a phone account** on this server (they must have used the phone at least once). Otherwise you get
 "That player has never used the phone on this server."
 
-Every successful result is shown to the person who ran the command **and to the other online admins** (and to the console), so moderation leaves a trail. On Fabric this follows the vanilla `sendCommandFeedback` game rule.
+Every successful `mute`, `unmute`, `wipe` and `post remove` is shown to the person who ran the command **and to the other online admins** (and to the console), so moderation leaves a trail.
+`info`, `reports` and `reports dismiss` are shown only to whoever ran them. On Fabric this follows the vanilla `sendCommandFeedback` game rule.
 The text follows the language of the admin's game (the console uses English).
 
 ## `mute`
@@ -46,7 +50,8 @@ What a muted player can't do:
 - create groups;
 - send photos from the gallery (new uploads are refused);
 - start live location sharing (a share already running is **stopped**);
-- make calls, and their **voice is removed from calls** (the call keeps going and they still hear the others).
+- make calls, and their **voice is removed from calls** (the call keeps going and they still hear the others);
+- post, like, comment or report on **scroll.in** (they can still look at it and delete their own posts).
 
 They can still read and receive messages and use the Map. Photos they take can't be uploaded to the server while muted. When they try to send, the phone tells them they are muted.
 (This is different from *blocking*, where the blocked person is told nothing: see [Moderation and Privacy](Moderation-and-Privacy#blocking).)
@@ -97,6 +102,7 @@ Use it when a player sent something that has to go (abuse, illegal images...). *
 - every **photo in the player's gallery**;
 - every **saved place**;
 - the player's **call history**;
+- on **scroll.in**: every post by the player (their photos are deleted, so their posts go too), their likes and comments on other posts, their reports, and their scroll.in name;
 - and it **stops** their live location sharing, cancels a photo upload in progress, and ends any call they are in.
 
 **What it does NOT delete:** the account and phone number, contacts, the block list, a mute, and messages other people sent to them in direct chats.
@@ -106,7 +112,7 @@ Online players see the changes right away.
 
 | File | Contains |
 |---|---|
-| `wipe.json` | player UUID, phone number, time, **every message deleted** (conversation, sequence, time, text, photo id, location), **saved places**, and a list of photos |
+| `wipe.json` | player UUID, phone number, time, **every message deleted** (conversation, sequence, time, text, photo id, location), **saved places**, a list of photos, and under `scrollIn` their scroll.in posts (id, photo, caption, time) and comments |
 | `grupo-<id>.json` | one file per deleted group, with its whole content |
 | `fotos/` | a copy of the player's photos (full size and thumbnails) |
 
@@ -117,9 +123,54 @@ The result line shows the counts and the folder: `Deleted: N message(s), N group
 
 > Groups deleted because everyone left (only one member remains) are also archived, in `<world>/handyphone/moderacao/grupos-apagados/<id>.json`, if they had messages.
 
+## `post remove`
+
+```
+/handyphone post remove <id>
+```
+
+Takes a post off **scroll.in** for everyone. The post id is shown to admins in the phone (the "⋮" menu of any post says `Post ID: N`) and in `/handyphone reports`.
+**The evidence is archived first; if the archive can't be written, nothing is removed.**
+
+The archive goes to `<world>/handyphone/moderacao/<yyyyMMdd-HHmmss>-scrollin-<id>/`:
+
+| File | Contains |
+|---|---|
+| `publicacao.json` ("post") | post id, author UUID and name, photo id, caption, time, number of likes, **every comment** (author, name, text, time) and the **reports** (who, when) |
+| the photo files | a copy of the posted photo (full size and thumbnail) |
+
+The photo itself **stays in the author's gallery** (and in any chat it was sent to); only the post goes. To remove the photo too, use `wipe`.
+Result: `Post N by <name> removed. Evidence kept in <folder>`. Open reports for that post leave the queue.
+
+## `reports`
+
+```
+/handyphone reports
+```
+
+The queue of reported scroll.in posts, grouped by post, most recently reported first (up to 15 lines):
+
+```
+Reported posts: 2
+#42 by Steve: 3 report(s) · caption text…
+#17 by Alex: 1 report(s) · another caption
+```
+
+When a player reports a post, admins who are online with the mod get a notice on their phone ("New report: /handyphone reports").
+After you look at a post, either remove it (`post remove`) or keep it (`reports dismiss`).
+
+## `reports dismiss`
+
+```
+/handyphone reports dismiss <id>
+```
+
+Keeps the post and takes its reports out of the queue. The players who reported it **still don't see it** in their own feed.
+Result: `N report(s) on post <id> dismissed.` (or `Post <id> not found.` if it has no open reports).
+
 ## Server log
 
-A wipe logs a line with the prefix `HandyPhone:` (counts and archive folder). A cancelled wipe logs an `error`.
+A wipe or a `post remove` logs a line with the prefix `HandyPhone:` (counts or post, and archive folder). A cancelled one logs an `error`. New posts and reports are logged too.
 
 ## Errors you may see
 
@@ -129,4 +180,5 @@ A wipe logs a line with the prefix `HandyPhone:` (counts and archive folder). A 
 | `The phone data is locked (unreadable file); check the server log.` | `accounts.json` was unreadable and there is no usable backup. Nothing is written until you fix it. See [Moderation and Privacy](Moderation-and-Privacy#where-the-data-lives). |
 | `That player has never used the phone on this server.` | No account for that UUID. |
 | `Choose a single player.` | The argument matched none or several players. |
-| `Couldn't archive the evidence in <folder>; nothing was deleted.` | The wipe was cancelled safely: check disk space and permissions. |
+| `Couldn't archive the evidence in <folder>; nothing was deleted.` | The wipe or `post remove` was cancelled safely: check disk space and permissions. |
+| `Post <id> not found.` | No post with that id (already removed), or, for `reports dismiss`, no open reports on it. |

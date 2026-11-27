@@ -1,19 +1,19 @@
 # Migzu's HandyPhone
 
 **A real 3D phone in every player's hand, made for multiplayer servers.** Players press **Z** and pull out a phone: messages and group chats,
-photos, a map with live location, voice calls and more. The server stores everything and stays in charge; the client only draws and captures.
+photos, a map with live location, voice calls, a public photo feed for the server (**scroll.in**) and more. The server stores everything and stays in charge; the client only draws and captures.
 
 This wiki is written for **server owners first** (setup, config, commands, privacy), then for players.
 
-> Current version: **1.3.0-beta**. Author: **Migzu**.
+> Current version: **1.4.0-beta**. Author: **Migzu**.
 
 ## Start here
 
 | I want to... | Go to |
 |---|---|
 | Install it on my server (Fabric or Paper) | [Server Setup](Server-Setup) |
-| Change what is allowed (photos, map, calls, limits) | [Configuration](Configuration) |
-| Mute, inspect or wipe a player's phone | [Commands and Permissions](Commands-and-Permissions) |
+| Change what is allowed (photos, map, calls, scroll.in, limits) | [Configuration](Configuration) |
+| Mute, inspect or wipe a player's phone; remove scroll.in posts and handle reports | [Commands and Permissions](Commands-and-Permissions) |
 | Know what the server can read, and what is stored where | [Moderation and Privacy](Moderation-and-Privacy) |
 | See what the phone can do and how to use it | [Features](Features) |
 | Quick answers | [FAQ](FAQ) |
@@ -41,9 +41,17 @@ Not supported: Forge, NeoForge and Bedrock; Folia and `/reload` on Paper. See th
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>
 - Bugs and ideas: <https://github.com/MigzuLCS/handyphone/issues>
 
-## Coming in 1.4
+## New in 1.4: scroll.in
 
-**Coming in 1.4: scroll.in** (details later).
+**scroll.in** is a public photo feed for your server. Players post photos they took with the phone's Camera, with a caption; everyone on the
+server sees them, likes them and comments. The author shows up by their **Minecraft name, never their phone number**, and a post never says where
+the photo was taken.
+
+- For players: how it works in [Features](Features#scrollin).
+- For owners: turn it off or limit it in [Configuration](Configuration#scrollin); reports and removal in
+  [Commands and Permissions](Commands-and-Permissions#post-remove) and [Moderation and Privacy](Moderation-and-Privacy#scrollin-reports-and-removal).
+
+Players and the server both need 1.4. On an older server the scroll.in icon simply doesn't appear.
 
 ## Support
 

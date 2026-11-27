@@ -17,7 +17,7 @@ How the file behaves:
   The `_leia_me` field is overwritten with the current notes (don't write in it).
 - **A broken file fails closed.** If the JSON can't be read (a stray comma, a wrong type), HandyPhone logs an `error`, **does not touch the file**, and
   turns these OFF until you fix it and restart: `liveLocationEnabled`, `mapTilesEnabled`, `locationMessagesEnabled`, `allowComputerUpload`,
-  `photosEnabled` and `callsEnabled`. Other options stay at their defaults.
+  `photosEnabled`, `callsEnabled` and `publicFeed` (scroll.in). Other options stay at their defaults.
 
 ### Photos
 
@@ -56,6 +56,22 @@ Calls need **Simple Voice Chat** on the server and on the players. See [Server S
 | `maxCallParticipants` | `8` | 2 to 32 | People at once in a **group** call. Two-person calls are not affected. |
 | `ringSeconds` | `30` | 5 to 120 | How long a call rings before it becomes "not answered". |
 
+### scroll.in
+
+scroll.in is the public photo feed (new in 1.4). See [Features](Features#scrollin) for what players see and
+[Moderation and Privacy](Moderation-and-Privacy#scrollin-reports-and-removal) for reports and removal.
+
+| Key | Default | Range | What it does |
+|---|---|---|---|
+| `publicFeed` | `true` | on/off | Master switch for scroll.in. Off: the server refuses everything about the feed and the icon disappears from the phones. Posts already saved are kept on disk (not shown) and come back if you turn it on again. |
+| `feedPhotoSource` | `"camera"` | `"camera"` or `"any"` | Which photos can be posted. `camera` = only photos taken with the phone's Camera (the server stamped where they were taken and they weren't declared as coming from the computer). `any` = also pictures uploaded from the computer. Any other value becomes `camera`. **Like `allowComputerUpload`, this is a convenience, not protection:** a modified client can claim a picture came from the camera. |
+| `feedPostsPerDay` | `10` | 1 to 200 | Posts per player in any 24 hours. |
+| `feedMaxPosts` | `2000` | 10 to 10,000 | Posts on the whole server. Past this, the **oldest** posts leave the feed (the photo stays in its owner's gallery). |
+
+Posts **reference** the photo in the owner's gallery (no copy), so they count toward that player's photo quota, and deleting the photo removes the post.
+A post never carries where the photo was taken. Fixed limits (not configurable): caption 256 characters, comment 150; comments **6 per minute and 60 per hour** per player;
+a post keeps its latest **200** comments, with at most **20 by the same player**; **50,000** comments on the whole server; **10 reports per hour** per player.
+
 ### The `_leia_me` field
 
 `_leia_me` ("read me") is a note HandyPhone writes into the file on every start (JSON has no comments). It repeats the warnings from this wiki:
@@ -79,7 +95,11 @@ what a broken file turns off, how calls and `mute` interact, and that "busy" / "
   "callsEnabled": true,
   "crossDimensionCalls": false,
   "maxCallParticipants": 6,
-  "ringSeconds": 30
+  "ringSeconds": 30,
+  "publicFeed": true,
+  "feedPhotoSource": "camera",
+  "feedPostsPerDay": 5,
+  "feedMaxPosts": 2000
 }
 ```
 
@@ -119,5 +139,3 @@ File-only options (`config/handyphone.json` on the player's computer): `localPho
 
 The default key is also changeable in the game's **Controls** screen (category "Migzu's HandyPhone", action "Use phone"). If another mod uses the same key,
 the phone warns once in chat.
-
-> **Coming in 1.4: scroll.in** (details later).

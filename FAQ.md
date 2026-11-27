@@ -12,7 +12,7 @@ Not now. Supported servers: Fabric and Paper 26.3 (Folia and `/reload` are not s
 `config/handyphone-server.json` on Fabric, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
 
 **I edited the config and some features turned off. Why?**
-If the file has a JSON error, HandyPhone turns photos, computer upload, live location, map tiles, location messages and calls **off** and logs an `error`, instead of guessing.
+If the file has a JSON error, HandyPhone turns photos, computer upload, live location, map tiles, location messages, calls and scroll.in **off** and logs an `error`, instead of guessing.
 Fix the file and restart. It does not overwrite your file.
 
 **Where is the data? Can I back it up or move it?**
@@ -32,6 +32,19 @@ No. They just don't get a phone. (On a Fabric server they still join normally.)
 
 **How do I turn photos / calls / the map off?**
 Set `photosEnabled`, `callsEnabled`, `mapTilesEnabled` (and `liveLocationEnabled`, `locationMessagesEnabled`, `allowComputerUpload`) to `false` and restart. Turning photos off does **not** hide photos already in chats: use `wipe`.
+
+**What is scroll.in?**
+A public photo feed for the whole server (new in 1.4): players post photos they took with the phone's Camera, with a caption, and everyone can like and comment.
+Authors show by their Minecraft name (never their phone number) and posts never say where a photo was taken. See [Features](Features#scrollin).
+
+**How do I turn scroll.in off or limit it?**
+`"publicFeed": false` turns it off (the icon disappears). `feedPostsPerDay` (default 10) and `feedMaxPosts` (default 2000) limit it, and
+`feedPhotoSource` chooses between Camera photos only (`camera`, default) or also pictures from the computer (`any`). See [Configuration](Configuration#scrollin).
+
+**Someone posted something bad on scroll.in.**
+Players can report it from the post's "⋮" menu; you get a notice in the phone and see the queue with `/handyphone reports`. Remove a post with
+`/handyphone post remove <id>` (it archives the evidence first), or keep it with `/handyphone reports dismiss <id>`. `mute` stops someone from posting
+and commenting; `wipe` removes everything they posted. See [Moderation and Privacy](Moderation-and-Privacy#scrollin-reports-and-removal).
 
 **Is `allowComputerUpload=false` a security setting?**
 No, it's a convenience. A modified client can still declare an upload as a camera photo. What actually limits abuse is the server's validation (decoded and re-encoded JPEG, max 640 px / 200 KB), the quota and the rate limits.
@@ -92,5 +105,3 @@ Not now. Fabric clients on Minecraft 26.3.
 ## Where to get help
 
 Open an issue: <https://github.com/MigzuLCS/handyphone/issues>. Support development: <https://ko-fi.com/migzu>.
-
-> **Coming in 1.4: scroll.in** (details later).

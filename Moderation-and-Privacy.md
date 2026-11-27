@@ -17,7 +17,8 @@ Also: on an **offline-mode** server (`online-mode=false`) anyone can join with a
 | [`/handyphone mute`](Commands-and-Permissions#mute) | Stop someone from sending anything (temporary or until you undo it). |
 | [`/handyphone info`](Commands-and-Permissions#info) | See an account's size at a glance, without reading its content. |
 | [`/handyphone wipe`](Commands-and-Permissions#wipe) | Remove what someone sent, **after archiving evidence**. |
-| [Config switches](Configuration) | Turn photos, computer uploads, live location, map tiles and calls off, or limit them. |
+| [`/handyphone reports`](Commands-and-Permissions#reports) and [`post remove`](Commands-and-Permissions#post-remove) | Handle reported scroll.in posts; remove one post **after archiving evidence**. |
+| [Config switches](Configuration) | Turn photos, computer uploads, live location, map tiles, calls and scroll.in off, or limit them. |
 | Players' own **Block** | Players protect themselves (below). |
 
 ## Blocking
@@ -35,7 +36,31 @@ Each player can block phone numbers (menu "⋮" in a conversation, or Contacts >
 
 A player blocking someone in a group call doesn't end the call; it only separates the two of them.
 
+**scroll.in:** blocking works in both directions: the two players don't see each other's posts, comments or like/comment notices, and the profile of
+someone who blocked you looks empty. Nothing tells either of them.
+
 **Mute is different** (it's yours, not theirs): a muted player *is* told they are muted.
+
+## scroll.in: reports and removal
+
+scroll.in (new in 1.4) is **public**: everything posted there is seen by everyone on the server. What protects players:
+
+- **Names, not numbers.** A post shows the author's Minecraft name (the last one the server saw), never their phone number. Behind it the server uses a random id per account.
+- **No location.** A post never carries where the photo was taken (even though the server knows it for camera photos).
+- **Camera photos only, by default** (`feedPhotoSource`). Like `allowComputerUpload`, this is a convenience: a modified client can still claim a picture came from the camera.
+- **Reports.** Every post has a "⋮" menu with **Report**. The reported post disappears from the reporter's feed at once and goes into a queue in `feed.json`.
+  Admins online with the mod get a notice ("New report: /handyphone reports"), and see each post's id in its "⋮" menu.
+- **Your tools:** [`/handyphone reports`](Commands-and-Permissions#reports) lists the queue; [`post remove <id>`](Commands-and-Permissions#post-remove) archives the post
+  (with its photo, comments and reports) in `moderacao/<date>-scrollin-<id>/` and removes it; [`reports dismiss <id>`](Commands-and-Permissions#reports-dismiss) keeps it
+  (the reporters still don't see it).
+- **`mute`** stops a player from posting, liking, commenting and reporting. **`wipe`** removes their posts, likes, comments and reports (archived in `wipe.json` under `scrollIn`).
+- The author can delete their own post (the photo stays in their gallery) and any comment on it; everyone can delete their own comments. Deleting the photo from the gallery removes the post.
+
+Limits: posts per day per player (`feedPostsPerDay`, default 10) and on the whole server (`feedMaxPosts`, default 2000; the oldest leave first); comments 6 per minute
+and 60 per hour per player, 20 per player on one post, 200 per post (the oldest go), 50,000 on the server; captions 256 characters, comments 150; **10 reports per hour** per player.
+
+Known limits: the admin status (post ids in the menu, report notices) is read when the admin joins, so a new op sees it after rejoining; the per-day and per-hour counters
+live in memory and start over when the server restarts.
 
 ## Limits in plain words
 
@@ -85,8 +110,9 @@ Everything is in the world folder, in `<world>/handyphone/` (on a dedicated serv
 | `accounts.json` | Phone numbers, contacts, read marks, saved places, block lists, mutes, call history. |
 | `accounts.json.bak` | Backup copy, refreshed on each save. |
 | `conversations/<id>.json` | One file per conversation: members and messages. |
+| `feed.json` | scroll.in: posts (photo id, caption, time), likes, comments, the report queue, and each author's random id and last name. Posts point to the photo in `photos/`, no copy. |
 | `photos/` | The image files (full size and thumbnail), plus `<player uuid>.json` per player with each photo's metadata (time, size, whether it came from the computer, whether it was hidden, and where camera photos were taken). |
-| `moderacao/` | Wipe archives and deleted groups (see below). Folder names are Portuguese; `moderacao` = "moderation". |
+| `moderacao/` | Wipe archives, removed scroll.in posts and deleted groups (see below). Folder names are Portuguese; `moderacao` = "moderation". |
 
 **Back them up with the world.** Saving happens in the background, off the main server thread, with atomic file swaps (a crash leaves the old file, not half a file).
 
@@ -96,6 +122,7 @@ Everything is in the world folder, in `<world>/handyphone/` (on a dedicated serv
 
 - Unreadable `accounts.json`: it is copied to `accounts.json.corrompido-<date>` and the `.bak` is used. If there is no usable backup, the phone **locks**: nothing is written, no account is created, requests are refused, and the log shows an `error` until you fix it.
 - Unreadable conversation file: renamed `.corrompido-<date>` (kept, never overwritten) and loading continues with the rest. Accounts, photos and conversations are loaded one by one, so one bad file doesn't stop the others.
+- Unreadable `feed.json`: a copy is kept as `feed.json.corrompido-<date>`, scroll.in stays **off**, and the file is never overwritten until you fix it.
 - Unreadable `handyphone-server.json`: sensitive features are turned **off** until you fix it (see [Configuration](Configuration)).
 
 ## What the owner can read on disk
@@ -108,10 +135,11 @@ Everything is in the world folder, in `<world>/handyphone/` (on a dedicated serv
 | Saved places, contacts, block lists, call history (who called whom, when, for how long) | `accounts.json` |
 | Where each camera photo was taken (dimension and coordinates; recorded by the server) | `photos/<uuid>.json` |
 | Messages and photos hidden by a block (the blocker doesn't see them, you do) | the same files |
+| scroll.in posts, comments, likes and who reported what | `feed.json` |
 
-Other players can't see these. Players **can** see, of each other: the phone number (that you tell them), a still image of the phone in the hand (unless they turn it off), and the location someone *chooses* to share.
+Other players can't see these. Players **can** see, of each other: the phone number (that you tell them), a still image of the phone in the hand (unless they turn it off), the location someone *chooses* to share, and what someone posts on scroll.in (photo, caption, name, likes and comments).
 
-**Data that outlives deletion** (so you aren't surprised): photos hidden by their owner but still in a chat; `moderacao/grupos-apagados/`; and **wipe archives**, which are never deleted automatically.
+**Data that outlives deletion** (so you aren't surprised): photos hidden by their owner but still in a chat; `moderacao/grupos-apagados/`; and **wipe and `post remove` archives**, which are never deleted automatically.
 
 ## A moderation routine that works
 
@@ -121,4 +149,4 @@ Other players can't see these. Players **can** see, of each other: the phone num
 4. `/handyphone wipe <player>` if content must go (it archives first), then `unmute` or keep them muted.
 5. Delete old archives when you no longer need them.
 
-Ideas not built yet (so don't look for them): reports to moderators, "only contacts can message me", group invitations that must be accepted, adding members to a group.
+Ideas not built yet (so don't look for them): reports for messages (reports exist only on scroll.in), "only contacts can message me", group invitations that must be accepted, adding members to a group.

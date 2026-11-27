@@ -1,0 +1,97 @@
+# Server Setup
+
+HandyPhone has two server options. Players always use the **Fabric mod**; the only choice is what your *server* runs.
+
+| | Fabric server | Paper server |
+|---|---|---|
+| Install | HandyPhone **mod** in `mods/` (+ Fabric API) | HandyPhone **plugin** jar in `plugins/` |
+| Config file | `config/handyphone-server.json` | `plugins/HandyPhone/handyphone-server.json` |
+| Data | `<world>/handyphone/` | `<world>/handyphone/` (same format) |
+| Admin commands | op level 3 (the vanilla admin level) | permission `handyphone.admin` (default: op) |
+| Optional add-ons | Simple Voice Chat, squaremap | Simple Voice Chat, squaremap (both soft dependencies) |
+
+The server code is the same in both, so features and data are identical. You can switch between Fabric and Paper and keep everything.
+
+## Fabric server
+
+1. Use **Minecraft 26.3**, **Java 25** and **Fabric Loader 0.20.1+**.
+2. Put **Fabric API** and the HandyPhone mod jar in `mods/`.
+3. (Optional) Add **Simple Voice Chat** (for calls) and **squaremap** (for the Map app terrain). See [Optional add-ons](#optional-add-ons).
+4. Start the server. On first start it creates `config/handyphone-server.json` with the defaults (see [Configuration](Configuration)) and
+   `<world>/handyphone/` for the data.
+5. Players install the same mod on their client (Fabric Loader + Fabric API + HandyPhone).
+
+Singleplayer works out of the box, and so does a LAN world: whoever **hosts** runs the phone service (and, for the real-terrain map, needs squaremap).
+
+## Paper server
+
+1. Use **Paper 26.3** (the plugin declares `api-version: 26.3`) and Java 25.
+2. Put the HandyPhone **plugin** jar (`handyphone-paper-<version>.jar`) in `plugins/`. The plugin will be **available on Modrinth soon**.
+3. Start the server. The config is created at `plugins/HandyPhone/handyphone-server.json`.
+   Coming from a Fabric server? **Copy** your old `config/handyphone-server.json` there: the Fabric `config/` folder is ignored on Paper.
+4. Players install the **Fabric mod** on their client, as usual.
+
+Things that differ on Paper:
+
+- **Players without the mod do not get a phone** (no number is created for them; this is the same on Fabric).
+- **Plugin channel limit.** The plugin uses 52 plugin-messaging channels, and Paper allows 128 per player. A big modpack on the client can hit
+  that limit; raise it with the JVM flag `-Dpaper.pluginMessageChannelLimit=256` (any `N` works).
+- **Not supported:** Folia (`folia-supported: false`) and `/reload`. Restart the server instead.
+- **Saving:** the plugin saves in the background and cannot detect `/save-all flush`. It saves everything when the server (or plugin) stops.
+- **Commands** need the permission `handyphone.admin`, and work from a player or the console only (not from command blocks).
+  See [Commands and Permissions](Commands-and-Permissions).
+
+## Players without the mod
+
+- Everyone can still join: HandyPhone never blocks vanilla clients.
+- They get no phone and **no phone number**, on Fabric and on Paper alike: the server only creates an account for clients that announce the HandyPhone channels.
+- On a server with no HandyPhone at all, a player who *has* the mod still gets the Camera, and the photos stay only on their computer
+  (see [Features](Features#camera-and-gallery)).
+
+## Optional add-ons
+
+### Simple Voice Chat (calls)
+
+- Needed on the **server and on every player** that wants calls. Without it, the Phone app says calls are unavailable and everything else
+  keeps working.
+- HandyPhone was built against the Simple Voice Chat API **2.6.27**.
+- Call audio is relayed by the server. **HandyPhone does not record it.** (A different plugin on your server could.)
+- Call voices get their own volume slider in Simple Voice Chat, in the category **"Phone calls"** (registered once for everyone, so it is always in English).
+- Turn calls off with `callsEnabled` (see [Configuration](Configuration#calls)).
+
+### squaremap (real terrain in the Map app)
+
+- Install it **where the world is hosted** (the server, or the host player on LAN).
+- HandyPhone reads the PNG tiles squaremap already writes and sends them to the player in pieces. Without squaremap, the Map app shows a plain grid
+  and tells the player.
+- On a world that existed before squaremap was installed, run `/map fullrender` once (as an operator) to draw everything. On a new world the
+  terrain shows up within about a minute of squaremap drawing it.
+- The Map app only shows the dimension the player is in.
+- squaremap shows **everything already explored**, including hidden bases. Limit it with `mapTilesEnabled` / `mapRadiusBlocks`
+  (see [Configuration](Configuration#map-and-location)).
+
+## First-start checklist
+
+- [ ] Server starts and the log shows no HandyPhone `error` lines.
+- [ ] `config/handyphone-server.json` (or `plugins/HandyPhone/handyphone-server.json`) exists. Read the options and decide on photos, computer uploads, map and calls.
+- [ ] You know that **you can read everything** players send (see [Moderation and Privacy](Moderation-and-Privacy)). Tell your players.
+- [ ] Online mode is on (`online-mode=true`). On an offline-mode server anyone can join with another person's UUID and read that person's phone.
+- [ ] Back up `<world>/handyphone/` together with the world.
+
+## Updating and old names
+
+- Config changes are read **only when the server starts**. There is no reload command: edit the file and restart.
+- The file is **rewritten on every start**: new options from newer versions appear with their defaults, and out-of-range numbers are clamped (see
+  [Configuration](Configuration)). Anything you typed into `_leia_me` is not kept.
+- The mod was renamed from "BlockPhone" before release. If an old `<world>/blockphone/` folder or `config/blockphone-server.json` exists, the
+  mod renames it for you on startup.
+- Mixing versions: the 1.3.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features), and a newer client
+  on an older server hides what that server can't do. A new MAJOR version (2.0.0) would be the one that breaks this. The Paper plugin always has
+  the same version number as the mod.
+- If you go back to an older version after 1.3, photos that players deleted but that were still in chats show up in their gallery again (nothing breaks).
+
+## Performance
+
+The phone costs nothing for players who have it put away. Saving is done off the main server thread, and the server work per player per tick is constant.
+For raw connection floods use `rate-limit` in `server.properties`: HandyPhone's own limits protect the cost of *answering* packets, not the
+connection itself.

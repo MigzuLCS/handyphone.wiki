@@ -85,7 +85,7 @@ Things that differ on Paper:
   [Configuration](Configuration)). Anything you typed into `_leia_me` is not kept.
 - The mod was renamed from "BlockPhone" before release. If an old `<world>/blockphone/` folder or `config/blockphone-server.json` exists, the
   mod renames it for you on startup.
-- Mixing versions: the 1.3.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features), and a newer client
+- Mixing versions: the 1.4.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features), and a newer client
   on an older server hides what that server can't do. A new MAJOR version (2.0.0) would be the one that breaks this. The Paper plugin always has
   the same version number as the mod.
 - If you go back to an older version after 1.3, photos that players deleted but that were still in chats show up in their gallery again (nothing breaks).

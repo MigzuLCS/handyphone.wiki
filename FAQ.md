@@ -12,7 +12,7 @@ Not now. Supported servers: Fabric and Paper 26.3 (Folia and `/reload` are not s
 `config/handyphone-server.json` on Fabric, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
 
 **I edited the config and some features turned off. Why?**
-If the file has a JSON error, HandyPhone turns photos, computer upload, live location, map tiles, location messages, calls and scroll.in **off** and logs an `error`, instead of guessing.
+If the file has a JSON error, HandyPhone turns photos, computer upload, live location, map tiles, location messages, calls, scroll.in, video clips, voice recording in clips and GIF upload **off** and logs an `error`, instead of guessing.
 Fix the file and restart. It does not overwrite your file.
 
 **Where is the data? Can I back it up or move it?**
@@ -30,16 +30,28 @@ Fabric: op level 3. Paper: the permission `handyphone.admin` (default op), from 
 **A player without the mod joined. Is that a problem?**
 No. They just don't get a phone. (On a Fabric server they still join normally.)
 
-**How do I turn photos / calls / the map off?**
-Set `photosEnabled`, `callsEnabled`, `mapTilesEnabled` (and `liveLocationEnabled`, `locationMessagesEnabled`, `allowComputerUpload`) to `false` and restart. Turning photos off does **not** hide photos already in chats: use `wipe`.
+**How do I turn photos / clips / calls / the map off?**
+Set `photosEnabled`, `clipsEnabled`, `callsEnabled`, `mapTilesEnabled` (and `liveLocationEnabled`, `locationMessagesEnabled`, `allowComputerUpload`) to `false` and restart. Turning photos or clips off does **not** hide the ones already in chats: use `wipe` or [`clip remove`](Commands-and-Permissions#clip-remove).
 
 **What is scroll.in?**
 A public photo feed for the whole server (new in 1.4): players post photos they took with the phone's Camera, with a caption, and everyone can like and comment.
 Authors show by their Minecraft name (never their phone number) and posts never say where a photo was taken. See [Features](Features#scrollin).
 
+**What are video clips? Do they record voices?**
+Since 1.6 players can record clips of up to 15 seconds in the Camera's Video mode (at most 4 MB each, with a quota of their own). A clip records the game's sound and, with Simple Voice Chat, the voices
+of the player and of the people nearby. The audio relayed by a HandyPhone call is never recorded, but someone nearby who is talking on a call is heard like any nearby voice. `clipVoiceRecording=false` asks phones to leave voices out
+(a convenience, not protection). See [Configuration](Configuration#video-clips) and [Moderation and Privacy](Moderation-and-Privacy#video-clips).
+
+**How do I remove a clip or a profile photo?**
+`/handyphone clip remove <id>`, `/handyphone avatar remove <player>` and `/handyphone avatar remove-group <id>` (each archives the evidence first). `wipe` covers a player's clips and profile photos too.
+See [Commands and Permissions](Commands-and-Permissions#clip-remove).
+
+**Can I stop players from using computer pictures or GIFs?**
+`allowComputerUpload` (photos), `allowComputerGifs` (GIFs), `feedPhotoSource` (scroll.in) and `avatarAllowComputerPhotos` (profile photos). All four are conveniences, not protection: a modified client can claim a picture came from the Camera.
+
 **How do I turn scroll.in off or limit it?**
 `"publicFeed": false` turns it off (the icon disappears). `feedPostsPerDay` (default 10) and `feedMaxPosts` (default 2000) limit it, and
-`feedPhotoSource` chooses between Camera photos only (`camera`, default) or also pictures from the computer (`any`). See [Configuration](Configuration#scrollin).
+`feedPhotoSource` chooses between also accepting pictures from the computer (`any`, the default since 1.5) or Camera photos only (`camera`; a config file from 1.4 keeps it). See [Configuration](Configuration#scrollin).
 
 **Someone posted something bad on scroll.in.**
 Players can report it from the post's "⋮" menu; you get a notice in the phone and see the queue with `/handyphone reports`. Remove a post with
@@ -62,9 +74,19 @@ The smallest map tile is 512 blocks, so the effective minimum is about 512.
 It shouldn't: the phone costs nothing for players who have it put away, saving runs off the main thread, and a player's packets are budgeted. If you see an issue, open one on GitHub with your `latest.log`.
 
 **Paper says I'm over the plugin channel limit.**
-Start Paper with `-Dpaper.pluginMessageChannelLimit=256`.
+The plugin registers 84 channels per player and Paper's default limit is 128, so a big modpack on the client can reach it. Start Paper with `-Dpaper.pluginMessageChannelLimit=256` (any number works).
+
+**Do old clients still work on a 1.6 server?**
+Yes, from 1.0.2-beta on: they just don't get the new features. Players on 1.5 or older see a clip in a chat or on scroll.in as its thumbnail picture, and older clients don't see group invites or profile photos.
+Don't downgrade a server from 1.5 to 1.4 after players joined groups by invite (1.4 would show them the older history).
 
 ## For players
+
+**Can I record a video?**
+Yes, if the server allows it: open the Camera, switch to **VIDEO** and tap the red button. Clips last up to 15 seconds and have their own space in the Gallery. Voices need Simple Voice Chat. See [Features](Features#video-clips).
+
+**Can I turn a GIF into a clip?**
+Drag the GIF file onto the game window with the phone expanded. It becomes a silent clip. Ctrl+V only works if the program you copied from places the GIF itself on the clipboard; animated WebP isn't supported.
 
 **Do I need an item?**
 No. Every player always has a phone. Press **Z**.
@@ -79,10 +101,13 @@ Yes: the phone stays in your hand and the camera follows the mouse. Scroll to mo
 They see the phone in your hand but only a still picture of your style, **never your screen**. Turn it off in Settings > Privacy > "Show to others".
 
 **Can the server owner read my messages?**
-Yes. Don't send anything you wouldn't want the owner to see.
+Yes. Don't send anything you wouldn't want the owner to see: that includes photos and **clips (with the voices they recorded)**.
 
 **What happens if someone blocks me?**
 You won't be told. Your messages simply aren't shown to them.
+
+**I invited someone to a group and they never answered.**
+Invites wait 7 days. If they decline you're not told, so it just stays pending: you can't tell a "no" from silence.
 
 **Where are my photos on my computer?**
 Photos you save: `screenshots/handyphone`. The automatic copies of photos you take: `handyphone/photos` (one folder per server, up to 500 MB). Settings > Privacy has a button to open that folder and a switch to stop the copies.

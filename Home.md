@@ -1,19 +1,19 @@
 # Migzu's HandyPhone
 
 **A real 3D phone in every player's hand, made for multiplayer servers.** Players press **Z** and pull out a phone: messages and group chats,
-photos, a map with live location, voice calls, a public photo feed for the server (**scroll.in**) and more. The server stores everything and stays in charge; the client only draws and captures.
+photos and short video clips, a map with live location, voice calls, a public photo feed for the server (**scroll.in**) and more. The server stores everything and stays in charge; the client only draws and captures.
 
 This wiki is written for **server owners first** (setup, config, commands, privacy), then for players.
 
-> Current version: **1.4.0-beta**. Author: **Migzu**.
+> Current version: **1.6.0**. Author: **Migzu**.
 
 ## Start here
 
 | I want to... | Go to |
 |---|---|
 | Install it on my server (Fabric or Paper) | [Server Setup](Server-Setup) |
-| Change what is allowed (photos, map, calls, scroll.in, limits) | [Configuration](Configuration) |
-| Mute, inspect or wipe a player's phone; remove scroll.in posts and handle reports | [Commands and Permissions](Commands-and-Permissions) |
+| Change what is allowed (photos, video clips, map, calls, scroll.in, profile photos, limits) | [Configuration](Configuration) |
+| Mute, inspect or wipe a player's phone; remove scroll.in posts, clips and profile photos; handle reports | [Commands and Permissions](Commands-and-Permissions) |
 | Know what the server can read, and what is stored where | [Moderation and Privacy](Moderation-and-Privacy) |
 | See what the phone can do and how to use it | [Features](Features) |
 | Quick answers | [FAQ](FAQ) |
@@ -40,6 +40,27 @@ Not supported: Forge, NeoForge and Bedrock; Folia and `/reload` on Paper. See th
 - Paper plugin: **available on Modrinth soon** (until the Modrinth project is approved there is no download link)
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>
 - Bugs and ideas: <https://github.com/MigzuLCS/handyphone/issues>
+
+## New in 1.6: video clips
+
+The Camera has a **Video** mode: players record clips of up to **15 seconds** with the game's sound and, with Simple Voice Chat, the voices of the people
+nearby. Clips live in the Gallery (with their own quota), can be sent in chats and groups, and play right inside scroll.in posts. An animated GIF dragged
+into the game becomes a silent clip.
+
+- For players: [Features](Features#video-clips).
+- For owners: the clip options are in [Configuration](Configuration#video-clips); removing one is [`/handyphone clip remove`](Commands-and-Permissions#clip-remove);
+  what a clip records (including voices) is explained in [Moderation and Privacy](Moderation-and-Privacy#video-clips).
+
+Players on 1.5 or older still get messages and posts that contain a clip: they just see the clip's thumbnail as a photo.
+
+## New in 1.5: groups with invites, profile photos, wallpapers
+
+- **Groups work with invites:** creating a group invites people, and nobody is added without accepting. Groups have an owner. See [Features](Features#messages).
+- **Profile photos** for players and groups, cropped by the server; the server owner decides whether pictures from the computer are allowed
+  (`avatarAllowComputerPhotos`, see [Configuration](Configuration#profile-photos)).
+- **Wallpapers** (ready-made or any photo), a welcome tour the first time the phone is pulled out, notification dots next to the hotbar, a pixel-art hand
+  cursor and a Gallery split by day. In December the phone dresses up for the holidays.
+- `feedPhotoSource` now defaults to `any` on new servers.
 
 ## New in 1.4: scroll.in
 

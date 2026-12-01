@@ -22,6 +22,7 @@ You keep walking and the camera still follows your mouse. The item in your main 
 | **Z** | Put the phone away |
 
 A short controls hint shows at the top for 5 seconds (you can turn it off in Settings). Tapping a text field expands the phone automatically.
+The first time you pull the phone out, a short **welcome tour** helps you pick a style, a wallpaper and your key (replay it in Settings).
 
 ### Expanded
 
@@ -30,6 +31,11 @@ The phone moves to the center with a **cursor** (a cross, or a hand: your choice
 
 Notes: opening another screen (inventory, chat, pause) puts the phone away. It doesn't come out while spectating, sleeping or with the interface hidden (F1).
 In third person (F5) the view switches to first person while the phone is out, then returns.
+
+### Notification dots
+
+Small colored dots next to your hotbar tell you about new **messages**, **missed calls**, **live locations** shared with you and **scroll.in** likes and comments, even with the phone
+put away. The newest is on the left. Apps show red badges too. Each kind can be turned off in Settings > Notifications.
 
 ### Everyone sees it
 
@@ -40,11 +46,23 @@ Others see only a **still picture of your phone's style: never what is on your s
 
 ### Messages
 - Your own **6-digit phone number**, shown like `123-456`.
-- Direct chats and **group chats** (up to 16 members; leave from the "⋮" menu), delivered even if the other person is offline.
-- Send text, **photos** (from your gallery), your **location** (current, or a pin dropped on the map) and **saved places**.
+- Direct chats and **group chats** (up to 16 members), delivered even if the other person is offline.
+- **Messages in a row** from the same person (less than 10 minutes apart) are grouped, with the time only on the last one.
+- **Profile photos** (new in 1.5): set yours from Contacts ("My number"), crop it by dragging and zooming. It shows next to your name in chats, contacts and calls for people who saved you,
+  talked to you or share a group with you. Strangers who only typed your number see your initial; blocked players never see it. If the server owner turned computer pictures off,
+  only Camera photos can be used.
+- Send text, **photos and clips** (from your gallery), your **location** (current, or a pin dropped on the map) and **saved places**. The chat list says "Clip" when the last message is a clip.
 - Notifications with a banner and a sound (both optional).
-- "⋮" menu in a chat: **Block number** (with confirmation). Photos open full screen, and you can zoom (scroll) and drag.
+- "⋮" menu in a chat: **Block number** (with confirmation). Photos open full screen, and you can zoom (scroll, around the cursor) and drag. Clips open in a player.
 - Voice-call info shows up in the chat ("started a voice call", "Voice call · 05:32", "Missed call").
+
+### Groups
+
+- **Creating a group sends invites**: nobody is added unless they accept. Invites wait at the top of Messages for 7 days. If you decline, the person who invited you isn't told.
+- You only see what was sent **after you joined**.
+- A group has an **owner** (its creator). In "⋮" > **Group info** everyone sees the members; the owner also sees pending invites, can rename the group, invite more people and set the group photo.
+  If the owner leaves, the longest-standing member takes over. Leave a group from the same menu. A group with one person left is removed.
+- Calls to a whole group are in [Phone](#phone-calls-need-simple-voice-chat).
 
 ### Contacts
 - Save people by number; copy **your own number** with one button.
@@ -69,10 +87,28 @@ Others see only a **still picture of your phone's style: never what is on your s
 - **Save to computer:** any photo, including ones sent to you, as a PNG in `screenshots/handyphone`. Tap the notice to open the folder.
 - **Info** ("i"): when it was taken, its size and who sent it. **Only you** can see *where* your own camera photos were taken.
 - Add pictures from your computer: **drag a file** onto the game or paste with **Ctrl+V** (the phone asks "Send to gallery?" first). Server owners can turn this off.
+- The Gallery is split by day ("Today", "Yesterday", then the date). Clips sit next to photos, with a play badge and their length; the header shows separate **Photos** and **Clips** space bars.
+- **Wallpaper:** open a photo and use the wallpaper button to set it as your phone's background (it asks first; it is stored on your computer only).
 - **Photos on this computer:** a copy of every photo you take is kept in `handyphone/photos` on your computer (up to 500 MB, one folder per server; turn it off or open the folder in Settings > Privacy).
   On a server **without HandyPhone**, the camera still works and the Gallery becomes "On this computer" (no sending).
 
 Photos are converted to JPEG, at most 640 px.
+
+### Video clips
+
+New in 1.6. In the Camera, switch from **PHOTO** to **VIDEO** (only if the server has clips on). Tap the red button to record and tap again to stop.
+
+- Up to **15 seconds** (the server owner can set it lower), with the **game's sound** and, if you and the people near you use Simple Voice Chat, **voices** (yours and nearby players').
+  The audio of a phone call itself is not recorded. The server owner can ask phones not to record voices.
+- While recording you can walk and look around. A "● 0:03 / 0:15" counter and a red ring show the time; the grid, timer, flip and thumbnail hide. The self-timer counts down first.
+- Recording **stops by itself** at the time limit, if the clip gets close to the size limit, when you leave the Camera, put the phone away or a call comes in (the clip is saved).
+  "Saving the clip…" shows while it uploads.
+- Clips are 320x180 and live in your Gallery with their own space bar. Open one to **play/pause** (tap the video), **seek** (the bar) or **delete** it. Sound follows your phone volume.
+- **Share** them from the Gallery: send in a chat or group, or post on scroll.in, where the clip **plays right inside the post**. Phones on 1.5 or older see only a picture.
+- **GIFs:** drag an **animated GIF** onto the game window (phone expanded) and it becomes a **silent clip** in your Gallery, keeping its own shape (wide, square or tall; fitted into 320x320).
+  The phone shows a preview and asks "Send GIF as clip?"; GIFs longer than the server's limit are cut. A GIF with only one frame goes in as a photo. **Ctrl+V** works only if the program you copied from
+  puts the GIF itself on the clipboard (a file copied in Explorer does not work, and copying an image from a browser usually gives a still picture). **Animated WebP** is not supported.
+  Server owners can turn GIFs off (`allowComputerGifs`).
 
 ### Map *(real terrain needs squaremap on the server)*
 - Drag to pan, wheel to zoom. Shows **your position, direction you look at, coordinates, biome and dimension**. Without squaremap, a plain grid is shown and the app says so.
@@ -82,8 +118,9 @@ Photos are converted to JPEG, at most 640 px.
 ### scroll.in *(the server's public photo feed)*
 Share the best photos you took with **everyone on the server**.
 - **Feed:** the newest posts first. Each post shows the photo, the author's **Minecraft name** (never the phone number), the caption, likes and comments.
-- **Post:** tap **+ Post**, choose a photo from your gallery, write a caption (up to 256 characters) and post. By default only photos **taken with the Camera** can be posted
-  (the server owner can also allow pictures from the computer). Each photo can be posted once. A post **never says where the photo was taken**.
+- **Post:** tap **+ Post**, choose a photo or clip from your gallery, write a caption (up to 256 characters) and post. Since 1.5 pictures from the computer are accepted by default
+  (the server owner can limit it to photos **taken with the Camera**). Each photo can be posted once. A post **never says where the photo was taken**. A clip **plays inside the post** when you tap it.
+- **Activity:** the heart at the top lists the likes and comments on your posts from this session; tap one to open the post. The server doesn't store these, so what happens while you are offline is not shown.
 - **Like** (tap the heart again to undo) and **comment** (up to 150 characters). You get a notice when someone likes or comments on your photo.
 - **Profiles:** tap a name to see all of that player's posts. Your own profile is the round picture next to **+ Post**.
 - **"⋮" menu** on every post: **Delete post** on yours (the photo stays in your gallery), **Report** on others'. A reported post disappears from your feed right away and goes to the
@@ -93,7 +130,8 @@ Share the best photos you took with **everyone on the server**.
 - The server owner can turn scroll.in off; then the icon doesn't show. Limits: up to 10 posts a day by default; comments have a rate limit.
 
 ### Settings
-Style, accent color, navigation, highlight and cursor, sounds, notifications, privacy and the shortcut key. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
+Style, accent color, **wallpaper** (ready-made ones, a photo from your Gallery, and holiday decorations: in December the phone dresses up with snow unless you picked a wallpaper), navigation, highlight and cursor
+(a cross, or a pixel-art hand), sounds, notifications (including the dots next to the hotbar), privacy, the shortcut key and the welcome tour. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
 
 ### About
 Version, author and links. **Supporters** (people who support the project on Ko-fi) is a page inside About.

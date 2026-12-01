@@ -34,7 +34,7 @@ Singleplayer works out of the box, and so does a LAN world: whoever **hosts** ru
 Things that differ on Paper:
 
 - **Players without the mod do not get a phone** (no number is created for them; this is the same on Fabric).
-- **Plugin channel limit.** The plugin uses 52 plugin-messaging channels, and Paper allows 128 per player. A big modpack on the client can hit
+- **Plugin channel limit.** The plugin uses 84 plugin-messaging channels (1.6), and Paper allows 128 per player. A big modpack on the client can hit
   that limit; raise it with the JVM flag `-Dpaper.pluginMessageChannelLimit=256` (any `N` works).
 - **Not supported:** Folia (`folia-supported: false`) and `/reload`. Restart the server instead.
 - **Saving:** the plugin saves in the background and cannot detect `/save-all flush`. It saves everything when the server (or plugin) stops.
@@ -57,6 +57,8 @@ Things that differ on Paper:
 - HandyPhone was built against the Simple Voice Chat API **2.6.27**.
 - Call audio is relayed by the server. **HandyPhone does not record it.** (A different plugin on your server could.)
 - Call voices get their own volume slider in Simple Voice Chat, in the category **"Phone calls"** (registered once for everyone, so it is always in English).
+- **Clips (1.6) also use it:** with Simple Voice Chat on the player's client, a video clip records the voices of the player and of people nearby. Calls themselves are never recorded.
+  `clipVoiceRecording=false` asks phones to leave voices out (see [Configuration](Configuration#video-clips)).
 - Turn calls off with `callsEnabled` (see [Configuration](Configuration#calls)).
 
 ### squaremap (real terrain in the Map app)
@@ -85,10 +87,13 @@ Things that differ on Paper:
   [Configuration](Configuration)). Anything you typed into `_leia_me` is not kept.
 - The mod was renamed from "BlockPhone" before release. If an old `<world>/blockphone/` folder or `config/blockphone-server.json` exists, the
   mod renames it for you on startup.
-- Mixing versions: the 1.4.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features), and a newer client
+- Mixing versions: the 1.6.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features: a clip reaches a 1.5 client as a picture, and 1.4 clients don't see group invites), and a newer client
   on an older server hides what that server can't do. A new MAJOR version (2.0.0) would be the one that breaks this. The Paper plugin always has
   the same version number as the mod.
 - If you go back to an older version after 1.3, photos that players deleted but that were still in chats show up in their gallery again (nothing breaks).
+- **Don't go back to 1.4 after running 1.5 or newer:** 1.4 ignores group invites and the "only sees from when they joined" rule, so members who joined by invite would see the older history.
+- Upgrading from 1.4 or 1.5 needs nothing: new options (`avatarAllowComputerPhotos`, the clip options) are added to your config with their defaults, and new folders (`avatars/`, `clips/`) are created when needed.
+  A config file created by 1.4 keeps `"feedPhotoSource": "camera"` (the default became `"any"` in 1.5): change it by hand if you want the new default.
 
 ## Performance
 

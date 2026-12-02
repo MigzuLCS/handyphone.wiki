@@ -21,14 +21,14 @@ HandyPhone has one command, `/handyphone`. Its subcommands are **moderation tool
 
 | Server | Rule |
 |---|---|
-| **Fabric** | Vanilla **admin level (op level 3)**, the same as `/kick` and `/ban`. The console can always use it. HandyPhone does not define a permission node on Fabric, so permission mods can't grant it separately. |
+| **Fabric, NeoForge, Forge** | Vanilla **admin level (op level 3)**, the same as `/kick` and `/ban`. The console can always use it. HandyPhone does not define a permission node on these loaders, so permission mods can't grant it separately. |
 | **Paper** | Permission **`handyphone.admin`** (default: `op`). Works from a **player or the console only**: command blocks and other automatic senders are refused, so a command block can't wipe accounts. |
 
 Granting it on Paper (example with LuckPerms): `lp user <name> permission set handyphone.admin true`.
 
 ## The `<player>` argument
 
-- **Fabric:** a name or a selector (e.g. `@p`) that resolves to **exactly one** player. If the player is offline, the name the server already knows is used.
+- **Fabric, NeoForge, Forge:** a name or a selector (e.g. `@p`) that resolves to **exactly one** player. If the player is offline, the name the server already knows is used.
   More than one match: "Choose a single player."
 - **Paper:** a name only. The player must be online, or in the server's cached profiles (it never looks names up over the network). Tab-complete suggests online players.
 
@@ -36,7 +36,7 @@ The player must **already have a phone account** on this server (they must have 
 "That player has never used the phone on this server."
 
 Every successful `mute`, `unmute`, `wipe` and `post remove` (and the removal commands below) is shown to the person who ran the command **and to the other online admins** (and to the console), so moderation leaves a trail.
-`info`, `reports` and `reports dismiss` are shown only to whoever ran them. On Fabric this follows the vanilla `sendCommandFeedback` game rule.
+`info`, `reports` and `reports dismiss` are shown only to whoever ran them. On Fabric, NeoForge and Forge this follows the vanilla `sendCommandFeedback` game rule.
 The text follows the language of the admin's game (the console uses English).
 
 ## `mute`

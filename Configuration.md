@@ -6,7 +6,7 @@ Two kinds of settings exist: the **server owner's file** (this page, first part)
 
 | Server | Location |
 |---|---|
-| Fabric | `config/handyphone-server.json` |
+| Fabric, NeoForge, Forge | `config/handyphone-server.json` |
 | Paper | `plugins/HandyPhone/handyphone-server.json` (the Fabric `config/` folder is ignored: copy the file) |
 
 How the file behaves:

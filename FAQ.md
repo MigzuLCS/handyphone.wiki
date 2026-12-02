@@ -3,13 +3,13 @@
 ## For server owners
 
 **Does my server need the mod?**
-Yes. The server stores everything and delivers messages. On a **Fabric** server install the mod; on a **Paper** server install the HandyPhone plugin. Players always need the Fabric mod. See [Server Setup](Server-Setup).
+Yes. The server stores everything and delivers messages. On a **Fabric**, **NeoForge** or **Forge** server install the mod; on a **Paper** server install the HandyPhone plugin. Players always need the mod for their version and loader. See [Server Setup](Server-Setup).
 
-**Can I run it on Spigot, Forge, NeoForge, Folia or Bedrock?**
-Not now. Supported servers: Fabric and Paper 26.3 (Folia and `/reload` are not supported on Paper). NeoForge may come later; Bedrock isn't planned.
+**Which versions and servers are supported?**
+Fabric 26.3, NeoForge 1.21.1 and Forge 1.20.1 (mod on the server and the players), and Paper 26.3 (plugin; players use the Fabric mod). Spigot, Folia, `/reload` on Paper and Bedrock aren't supported.
 
 **Where are the settings?**
-`config/handyphone-server.json` on Fabric, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
+`config/handyphone-server.json` on Fabric, NeoForge and Forge, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
 
 **I edited the config and some features turned off. Why?**
 If the file has a JSON error, HandyPhone turns photos, computer upload, live location, map tiles, location messages, calls, scroll.in, video clips, voice recording in clips and GIF upload **off** and logs an `error`, instead of guessing.
@@ -25,10 +25,10 @@ Yes, they're stored unencrypted. Tell your players. See [Moderation and Privacy]
 `/handyphone mute <player> [minutes]` to stop them, `/handyphone info <player>` to look, `/handyphone wipe <player>` to remove what they sent (it archives the evidence first). See [Commands and Permissions](Commands-and-Permissions).
 
 **Who can use `/handyphone`?**
-Fabric: op level 3. Paper: the permission `handyphone.admin` (default op), from a player or the console. Not from command blocks.
+Fabric, NeoForge and Forge: op level 3. Paper: the permission `handyphone.admin` (default op), from a player or the console. Not from command blocks.
 
 **A player without the mod joined. Is that a problem?**
-No. They just don't get a phone. (On a Fabric server they still join normally.)
+No. They just don't get a phone. (On a Fabric, NeoForge or Forge server they still join normally.)
 
 **How do I turn photos / clips / calls / the map off?**
 Set `photosEnabled`, `clipsEnabled`, `callsEnabled`, `mapTilesEnabled` (and `liveLocationEnabled`, `locationMessagesEnabled`, `allowComputerUpload`) to `false` and restart. Turning photos or clips off does **not** hide the ones already in chats: use `wipe` or [`clip remove`](Commands-and-Permissions#clip-remove).
@@ -125,7 +125,7 @@ Yes, with Iris and Sodium. With a shader, the Camera app shows the phone without
 Yes, as long as the pack downloads the mod from Modrinth or CurseForge (don't re-upload the file). Videos and add-ons are welcome: credit the mod and link to it. See the license in the repository for details.
 
 **Forge, NeoForge, Bedrock, older Minecraft?**
-Not now. Fabric clients on Minecraft 26.3.
+Fabric on 26.3, NeoForge on 1.21.1 and Forge on 1.20.1, all with the same features (on 1.21.1 and 1.20.1, Ctrl+V image paste isn't available: drag the file into the window). Bedrock isn't planned.
 
 ## Where to get help
 

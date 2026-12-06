@@ -3,12 +3,16 @@
 What's coming to Migzu's HandyPhone. There are no dates: this is a one-person project made alongside my studies, so the order can change.
 Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/issues)** or leave a comment on CurseForge.
 
+## 🚧 Working on now: Fabric 1.21.1 and Fabric 1.20.1
+
+HandyPhone **1.6.0** is coming to **Fabric 1.21.1** and **Fabric 1.20.1**, with the same features as the other versions. They'll be on the Files page when they're ready.
+
 ## 🔨 Next update: 1.7.0
 
 - **Voice messages** in chats and groups: record a short message, see the waveform, play at different speeds. They arrive even if your friend was offline. Needs [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat), like calls.
 - Small improvements if there's time: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
 
-Coming on **Fabric 26.3, NeoForge 1.21.1, Forge 1.20.1 and Paper 26.3**, like every update.
+Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like every update.
 
 ## 📋 Planned
 
@@ -16,7 +20,6 @@ Coming on **Fabric 26.3, NeoForge 1.21.1, Forge 1.20.1 and Paper 26.3**, like ev
 - **Photos as items:** take a photo out of your phone, hold it up for others to see, hang it on walls, floors and ceilings, or put it in an item frame.
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
 - **Better selfies** and a fix for a small camera glitch with shaders.
-- **Fabric 1.21.1.**
 - **scroll.in:** several photos in one post.
 - **Save clips as MP4** on your computer.
 - **Chinese, Japanese and Korean** text on the phone.

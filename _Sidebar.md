@@ -10,6 +10,7 @@
 
 **Players**
 - [Features](Features)
+- [Roadmap](Roadmap)
 
 **Help**
 - [FAQ](FAQ)

@@ -6,7 +6,7 @@
 Yes. The server stores everything and delivers messages. On a **Fabric**, **NeoForge** or **Forge** server install the mod; on a **Paper** server install the HandyPhone plugin. Players always need the mod for their version and loader. See [Server Setup](Server-Setup).
 
 **Which versions and servers are supported?**
-Fabric 26.3, NeoForge 1.21.1 and Forge 1.20.1 (mod on the server and the players), and Paper 26.3 (plugin; players use the Fabric mod). Spigot, Folia, `/reload` on Paper and Bedrock aren't supported.
+Fabric 26.3, 1.21.1 and 1.20.1, NeoForge 1.21.1 and Forge 1.20.1 (mod on the server and the players), and Paper 26.3 (plugin; players use the Fabric mod). Spigot, Folia, `/reload` on Paper and Bedrock aren't supported.
 
 **Where are the settings?**
 `config/handyphone-server.json` on Fabric, NeoForge and Forge, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
@@ -125,7 +125,7 @@ Yes, with Iris and Sodium. With a shader, the Camera app shows the phone without
 Yes, as long as the pack downloads the mod from Modrinth or CurseForge (don't re-upload the file). Videos and add-ons are welcome: credit the mod and link to it. See the license in the repository for details.
 
 **Forge, NeoForge, Bedrock, older Minecraft?**
-Fabric on 26.3, NeoForge on 1.21.1 and Forge on 1.20.1, all with the same features (on 1.21.1 and 1.20.1, Ctrl+V image paste isn't available: drag the file into the window). Bedrock isn't planned.
+Fabric on 26.3, 1.21.1 and 1.20.1, NeoForge on 1.21.1 and Forge on 1.20.1, all with the same features (on 1.21.1 and 1.20.1, Ctrl+V image paste isn't available: drag the file into the window). Bedrock isn't planned.
 
 ## Where to get help
 

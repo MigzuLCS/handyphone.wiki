@@ -1,6 +1,6 @@
 # Server Setup
 
-HandyPhone runs on **Fabric 26.3**, **NeoForge 1.21.1** and **Forge 1.20.1**, plus a **Paper 26.3** plugin. Players use the mod for their version and loader; the server must run the same Minecraft version. On 26.3 you can choose a Fabric or a Paper server; on 1.21.1 and 1.20.1, use a NeoForge or Forge server with the mod.
+HandyPhone runs on **Fabric 26.3, 1.21.1 and 1.20.1**, **NeoForge 1.21.1** and **Forge 1.20.1**, plus a **Paper 26.3** plugin. Players use the mod for their version and loader; the server must run the same Minecraft version. On 26.3 you can choose a Fabric or a Paper server; on 1.21.1 and 1.20.1, use a NeoForge or Forge server with the mod.
 
 | | Fabric / NeoForge / Forge server | Paper server (26.3) |
 |---|---|---|
@@ -14,8 +14,8 @@ The server code is the same everywhere, so features and data are identical. On 2
 
 ## Fabric server
 
-1. Use **Minecraft 26.3**, **Java 25** and **Fabric Loader 0.20.1+**.
-2. Put **Fabric API** and the HandyPhone mod jar in `mods/`.
+1. Use **Minecraft 26.3** with **Java 25**, **1.21.1** with **Java 21**, or **1.20.1** with **Java 17**, and a recent **Fabric Loader**.
+2. Put **Fabric API** for that version and the HandyPhone jar for it (`handyphone-<version>-fabric-26.3.jar`, `-fabric-1.21.1.jar` or `-fabric-1.20.1.jar`) in `mods/`.
 3. (Optional) Add **Simple Voice Chat** (for calls) and **squaremap** (for the Map app terrain). See [Optional add-ons](#optional-add-ons).
 4. Start the server. On first start it creates `config/handyphone-server.json` with the defaults (see [Configuration](Configuration)) and
    `<world>/handyphone/` for the data.
@@ -24,12 +24,12 @@ The server code is the same everywhere, so features and data are identical. On 2
 ## NeoForge 1.21.1 and Forge 1.20.1 servers
 
 1. Use **Minecraft 1.21.1 + NeoForge** with Java 21, or **Minecraft 1.20.1 + Forge** with Java 17.
-2. Put the HandyPhone jar for that loader (`handyphone-neoforge-<version>+1.21.1.jar` or `handyphone-forge-<version>+1.20.1.jar`) in `mods/`.
+2. Put the HandyPhone jar for that loader (`handyphone-<version>-neoforge-1.21.1.jar` or `handyphone-<version>-forge-1.20.1.jar`) in `mods/`.
 3. (Optional) Add the NeoForge or Forge builds of **Simple Voice Chat** and **squaremap**.
 4. Start the server: config and data go in the same places as on Fabric. Commands are the same (op level 3).
 5. Players install the same jar on their client.
 
-Pasting an image with Ctrl+V isn't available on 1.21.1 and 1.20.1 (dragging the file into the game window works).
+Pasting an image with Ctrl+V isn't available on 1.21.1 and 1.20.1 (Fabric too) (dragging the file into the game window works).
 
 Singleplayer works out of the box, and so does a LAN world: whoever **hosts** runs the phone service (and, for the real-terrain map, needs squaremap).
 

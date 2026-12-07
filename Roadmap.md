@@ -3,10 +3,6 @@
 What's coming to Migzu's HandyPhone. There are no dates: this is a one-person project made alongside my studies, so the order can change.
 Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/issues)** or leave a comment on CurseForge.
 
-## 🚧 Working on now: Fabric 1.21.1 and Fabric 1.20.1
-
-HandyPhone **1.6.0** is coming to **Fabric 1.21.1** and **Fabric 1.20.1**, with the same features as the other versions. They'll be on the Files page when they're ready.
-
 ## 🔨 Next update: 1.7.0
 
 - **Voice messages** in chats and groups: record a short message, see the waveform, play at different speeds. They arrive even if your friend was offline. Needs [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat), like calls.
@@ -37,6 +33,7 @@ Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like 
 
 | Version | Highlights |
 |---|---|
+| 1.6.0 Fabric 1.21.1 and Fabric 1.20.1 | Every 1.6.0 feature on Fabric 1.21.1 and 1.20.1 |
 | 1.6.0 NeoForge 1.21.1 and Forge 1.20.1 | Every 1.6.0 feature on NeoForge and Forge |
 | 1.6.0 | Video clips with sound (and nearby voices), GIFs become clips |
 | 1.5.0 | Wallpapers and holiday theme, welcome tour, HUD notifications, invite-only groups, profile photos |

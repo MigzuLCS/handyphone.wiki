@@ -23,7 +23,7 @@ This wiki is written for **server owners first** (setup, config, commands, priva
 | Part | Requirement |
 |---|---|
 | Minecraft + loader | **26.3 Fabric** (Java 25), **1.21.1 Fabric or NeoForge** (Java 21) or **1.20.1 Fabric or Forge** (Java 17). Same features on all of them. |
-| Player client | The HandyPhone mod for your version and loader (on Fabric, also **Fabric Loader 0.20.1+** and **Fabric API**). Every player who wants a phone needs the mod. |
+| Player client | The HandyPhone mod for your version and loader (on Fabric, also **Fabric Loader** — 0.20.1+ on 26.3, 0.16.14+ on 1.21.1 and 1.20.1 — and **Fabric API**). Every player who wants a phone needs the mod. |
 | Server, option A | A server with the HandyPhone mod, on the **same Minecraft version and loader** as the players |
 | Server, option B | A **Paper 26.3** server with the **HandyPhone plugin** (server side only; players use the Fabric 26.3 mod) |
 | Optional: voice calls | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) on the server **and** on every player |

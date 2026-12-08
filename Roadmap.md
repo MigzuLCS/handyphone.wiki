@@ -32,6 +32,7 @@ Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like 
 - Phone cases and colors.
 - Map support for BlueMap or Dynmap, besides squaremap.
 - A shared notes and checklist app.
+- A music player: play vanilla music discs or your own songs, with a speaker mode so friends nearby (or on a call) can listen together.
 - Video calls.
 
 ## ✅ Already out

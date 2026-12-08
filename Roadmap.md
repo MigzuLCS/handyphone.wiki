@@ -28,6 +28,11 @@ Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like 
 - Map support for BlueMap or Dynmap, besides squaremap.
 - A shared notes and checklist app.
 - A music player: play vanilla music discs or your own songs, with a speaker mode so friends nearby (or on a call) can listen together.
+- A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
+- The phone screen visible to other players, so they can tell when you're on a call, using the camera or browsing.
+- Custom ringtones and notification sounds, with a silent/vibrate mode.
+- A weather app: current weather and a countdown to the next rain or thunderstorm.
+- A better welcome tour that shows how to use each feature.
 - Video calls.
 
 ## ✅ Already out

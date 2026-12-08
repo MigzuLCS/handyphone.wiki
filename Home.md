@@ -22,15 +22,15 @@ This wiki is written for **server owners first** (setup, config, commands, priva
 
 | Part | Requirement |
 |---|---|
-| Minecraft + loader | **26.3 Fabric** (Java 25), **1.21.1 Fabric or NeoForge** (Java 21) or **1.20.1 Fabric or Forge** (Java 17). Same features on all of them. |
-| Player client | The HandyPhone mod for your version and loader (on Fabric, also **Fabric Loader** — 0.20.1+ on 26.3, 0.16+ on 1.21.1, 0.15+ on 1.20.1 — and **Fabric API**). Every player who wants a phone needs the mod. |
+| Minecraft + loader | **26.3 Fabric** (Java 25), **1.21.11 Fabric or NeoForge** (Java 21), **1.21.1 Fabric or NeoForge** (Java 21) or **1.20.1 Fabric or Forge** (Java 17). Same features on all of them. |
+| Player client | The HandyPhone mod for your version and loader (on Fabric, also **Fabric Loader** — 0.20.1+ on 26.3, 0.18+ on 1.21.11, 0.16+ on 1.21.1, 0.15+ on 1.20.1 — and **Fabric API**). Every player who wants a phone needs the mod. |
 | Server, option A | A server with the HandyPhone mod, on the **same Minecraft version and loader** as the players |
 | Server, option B | A **Paper 26.3** server with the **HandyPhone plugin** (server side only; players use the Fabric 26.3 mod) |
 | Optional: voice calls | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) on the server **and** on every player |
 | Optional: real terrain in the Map app | [squaremap](https://modrinth.com/plugin/squaremap) on the server (or on whoever hosts the world) |
 | Works with | Sodium and Iris (shaders included); Oculus and Embeddium on Forge 1.20.1 |
 
-Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.1 or 1.20.1. See the [FAQ](FAQ).
+Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.11, 1.21.1 or 1.20.1. See the [FAQ](FAQ).
 
 ## Downloads
 
@@ -40,10 +40,10 @@ Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.1
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>
 - Bugs and ideas: <https://github.com/MigzuLCS/handyphone/issues>
 
-## New: NeoForge 1.21.1 and Forge 1.20.1
+## New: Minecraft 1.21.11
 
-HandyPhone 1.6.0 now also runs on **NeoForge 1.21.1** and **Forge 1.20.1**, with every feature of the Fabric version (clips included).
-Server and players use the same Minecraft version and loader. Setup: [Server Setup](Server-Setup#neoforge-1211-and-forge-1201-servers).
+HandyPhone 1.6.0 now runs on **Fabric 1.21.11** and **NeoForge 1.21.11**, with every feature (clips included), besides **NeoForge 1.21.1** and **Forge 1.20.1**.
+Server and players use the same Minecraft version and loader. Setup: [Server Setup](Server-Setup).
 
 ## New in 1.6: video clips
 

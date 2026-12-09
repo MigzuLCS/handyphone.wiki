@@ -115,6 +115,9 @@ Photos you save: `screenshots/handyphone`. The automatic copies of photos you ta
 **It's a server without HandyPhone: does the camera work?**
 Yes. The camera works and the Gallery becomes "On this computer". There is no messaging.
 
+**Can I call or text people on other servers or worlds?**
+No. Everything lives on the server you're playing on: your number, chats, photos and calls. Connecting players between servers would need HandyPhone's own servers running all the time, plus a lot of work on security, and that's too much for a project made by one person. So it isn't planned for now.
+
 **What languages are available?**
 English, Português, Español, Français, Deutsch and Русский (the phone follows your game language). Translations other than English and Portuguese were made with AI help; mistakes can be reported on GitHub.
 

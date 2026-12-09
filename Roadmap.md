@@ -5,13 +5,20 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 ## 🔨 Next update: 1.7.0
 
+A bigger update, built one feature at a time:
+
 - **Voice messages** in chats and groups: record a short message, see the waveform, play at different speeds. They arrive even if your friend was offline. Needs [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat), like calls.
+- **Ringtones and notification sounds:** pick your ringtone and message sound, set one per contact, and switch to silent or vibrate.
+- **Weather app:** the current weather, day and night, and a countdown to the next rain or thunderstorm. Server owners can hide the forecast.
+- **See what others are doing:** other players can see when you're on a call, using the camera or listening to music (never your messages or photos). You choose in Settings: hidden, phone only, or show what I'm doing.
+- **Music player:** play vanilla music discs or your own songs. A "listen together" mode for friends nearby or on a call is being studied and may come later.
 - Small improvements if there's time: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
 
 Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like every update.
 
 ## 📋 Planned
 
+- **Video calls**, planned as the highlight of the update after 1.7.
 - **Minecraft 26.4** (Fabric).
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
 - **Better selfies** and a fix for a small camera glitch with shaders.
@@ -26,13 +33,8 @@ Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like 
 - Phone cases and colors.
 - Map support for BlueMap or Dynmap, besides squaremap.
 - A shared notes and checklist app.
-- A music player: play vanilla music discs or your own songs, with a speaker mode so friends nearby (or on a call) can listen together.
 - A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
-- The phone screen visible to other players, so they can tell when you're on a call, using the camera or browsing.
-- Custom ringtones and notification sounds, with a silent/vibrate mode.
-- A weather app: current weather and a countdown to the next rain or thunderstorm.
 - A better welcome tour that shows how to use each feature.
-- Video calls.
 
 ## ✅ Already out
 

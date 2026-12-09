@@ -13,7 +13,6 @@ Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like 
 ## 📋 Planned
 
 - **Minecraft 26.4** (Fabric).
-- **Photos as items:** take a photo out of your phone, hold it up for others to see, hang it on walls, floors and ceilings, or put it in an item frame.
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
 - **Better selfies** and a fix for a small camera glitch with shaders.
 - **scroll.in:** several photos in one post.

@@ -34,7 +34,7 @@ Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.1
 
 ## Downloads
 
-- Modrinth: <https://modrinth.com/mod/handyphone> (the project is still under review there)
+- Modrinth: coming soon (the project is still under review there)
 - CurseForge (mod): <https://www.curseforge.com/minecraft/mc-mods/handyphone>
 - Paper plugin: **available on Modrinth soon** (until the Modrinth project is approved there is no download link)
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>

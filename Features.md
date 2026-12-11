@@ -40,7 +40,15 @@ put away. The newest is on the left. Apps show red badges too. Each kind can be 
 ### Everyone sees it
 
 Players near you (up to 30 blocks) see the phone in your hand, and you see it in third person. Holding it to take a photo or a selfie has its own pose.
-Others see only a **still picture of your phone's style: never what is on your screen**. Turn it off in Settings > Privacy > "Show to others".
+Choose how much others see in Settings > Privacy (three levels):
+- **Hidden:** nobody else sees the phone (you still see it in third person).
+- **Phone only** *(default)*: others see a **still picture of your phone's style — never what is on your screen**.
+- **What I'm doing** *(new in 1.7)*: others can see that you're in a call, taking photos, recording, in chats, on the map or on scroll.in, **never the content** (no text, no photos).
+
+### Volume keys and home screen pages
+
+- **Volume keys and now-playing card** *(new in 1.7)*: real volume buttons on the side of the phone control one shared media volume for music, video clips and voice messages, and a small card beside the phone shows what's playing.
+- **Home screen pages** *(new in 1.7)*: the Classic style has pages so new apps never squeeze the icons — scroll, swipe or tap the dots.
 
 ## Apps
 
@@ -51,7 +59,9 @@ Others see only a **still picture of your phone's style: never what is on your s
 - **Profile photos** (new in 1.5): set yours from Contacts ("My number"), crop it by dragging and zooming. It shows next to your name in chats, contacts and calls for people who saved you,
   talked to you or share a group with you. Strangers who only typed your number see your initial; blocked players never see it. If the server owner turned computer pictures off,
   only Camera photos can be used.
-- Send text, **photos and clips** (from your gallery), your **location** (current, or a pin dropped on the map) and **saved places**. The chat list says "Clip" when the last message is a clip.
+- Send text, **voice messages** *(new in 1.7, needs Simple Voice Chat)*, **photos and clips** (from your gallery), your **location** (current, or a pin dropped on the map) and **saved places**. The chat list says "Clip" when the last message is a clip.
+- **Voice messages:** hold the mic button in a chat to record, let go to send, slide left to cancel, or tap to lock for long recordings. Messages show a waveform, play at **1x, 1.5x or 2x** (same pitch), arrive even when the other person is offline, and show a **"heard"** mark. By default your voice stays private while you record (optional setting in Privacy to let nearby players hear you).
+- **"Typing…" and "recording audio…"** *(new in 1.7)* show live in chats and in the chat list (never shown to blocked players).
 - Notifications with a banner and a sound (both optional).
 - "⋮" menu in a chat: **Block number** (with confirmation). Photos open full screen, and you can zoom (scroll, around the cursor) and drag. Clips open in a player.
 - Voice-call info shows up in the chat ("started a voice call", "Voice call · 05:32", "Missed call").
@@ -66,6 +76,8 @@ Others see only a **still picture of your phone's style: never what is on your s
 
 ### Contacts
 - Save people by number; copy **your own number** with one button.
+- **Hidden number** *(new in 1.7)*: your own number shows as `•••-•••` until you tap the eye button (handy for streamers).
+- **Ringtone per contact** *(new in 1.7)*: pick a custom ringtone for any contact.
 - Blocked numbers list with "Unblock".
 
 ### Phone *(calls need Simple Voice Chat)*
@@ -129,9 +141,19 @@ Share the best photos you took with **everyone on the server**.
 - If you blocked someone (or they blocked you), you don't see each other's posts or comments.
 - The server owner can turn scroll.in off; then the icon doesn't show. Limits: up to 10 posts a day by default; comments have a rate limit.
 
+### Weather *(new in 1.7)*
+- Shows the current sky, the next weather change (certain, read straight from the world's own timers) and a forecast with chances for the next hours and days.
+- Tap the home-screen clock to open it quickly.
+- **Read-only:** it never changes the weather, so weather mods and plugins keep working. Server owners can hide the forecast or turn the app off.
+
+### Music *(new in 1.7)*
+- Play the game's music discs (and discs from other mods on 1.20.1) or your own **OGG** files from `handyphone/music/` on your computer.
+- Includes search, shuffle, repeat and a now-playing page, plus the side **volume keys** and **now-playing card**.
+- Plays **only for you**, keeps the game's own background music quiet while yours plays (jukebox discs in the world are untouched), and pauses automatically during calls and while recording.
+
 ### Settings
 Style, accent color, **wallpaper** (ready-made ones, a photo from your Gallery, and holiday decorations: in December the phone dresses up with snow unless you picked a wallpaper), navigation, highlight and cursor
-(a cross, or a pixel-art hand), sounds, notifications (including the dots next to the hotbar), privacy, the shortcut key and the welcome tour. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
+(a cross, or a pixel-art hand), **sounds, ringtones and sound modes** (pick ringtones and message sounds from any style or your own OGG/WAV files in `handyphone/ringtones/`, and switch between **Sound**, **Vibrate** — where the phone shakes in your hand — and **Silent**), notifications (including the dots next to the hotbar), privacy, the shortcut key and the welcome tour. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
 
 ### About
 Version, author and links. **Supporters** (people who support the project on Ko-fi) is a page inside About.

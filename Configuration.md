@@ -17,7 +17,7 @@ How the file behaves:
   The `_leia_me` field is overwritten with the current notes (don't write in it).
 - **A broken file fails closed.** If the JSON can't be read (a stray comma, a wrong type), HandyPhone logs an `error`, **does not touch the file**, and
   turns these OFF until you fix it and restart: `liveLocationEnabled`, `mapTilesEnabled`, `locationMessagesEnabled`, `allowComputerUpload`,
-  `photosEnabled`, `callsEnabled`, `publicFeed` (scroll.in), `clipsEnabled`, `clipVoiceRecording` and `allowComputerGifs`. Other options stay at their defaults.
+  `photosEnabled`, `callsEnabled`, `publicFeed` (scroll.in), `clipsEnabled`, `clipVoiceRecording`, `allowComputerGifs` and `voiceMessagesEnabled`. Other options stay at their defaults.
 
 ### Photos
 
@@ -57,6 +57,29 @@ What to know:
 - If the config file is broken, clips, voice recording and GIFs are all turned **off** (see the top of this page).
 - The Camera records the game's sound and, when Simple Voice Chat is installed, nearby voices. The audio relayed by a HandyPhone call is **never** recorded, but someone
   nearby who is talking on a call is heard like any other nearby voice. More in [Moderation and Privacy](Moderation-and-Privacy#video-clips).
+
+### Voice messages
+
+New in 1.7. Voice messages are recorded with **Simple Voice Chat** (the player's own microphone only) and stored in `<world>/handyphone/voice/` with their own quota.
+See [Features](Features#messages) for the player side.
+
+| Key | Default | Range | What it does |
+|---|---|---|---|
+| `voiceMessagesEnabled` | `true` | on/off | Master switch for voice messages. Off: new voice messages are refused and the mic button is hidden; messages already in chats can still be played. Turned off if the config file is broken. |
+| `maxVoiceSeconds` | `60` | 1 to 120 | Longest voice message, in seconds. 120 is the hard cap. |
+| `voiceQuotaMb` | `10` | 1 to 1024 | Voice message storage per player, in MB (about 180 KB per minute). When full, the sender's **oldest** voice messages expire so new ones fit. |
+| `voiceTotalMb` | `1024` | at least `voiceQuotaMb`, up to 1,000,000 | Cap for **all** voice messages on the server together, in MB. Old voice messages expire when the server total nears its limit. |
+
+The server checks the structure of every voice message before storing it. [`/handyphone wipe`](Commands-and-Permissions#wipe) also archives and removes a player's voice messages.
+
+### Weather
+
+New in 1.7. The Weather app only **reads** the world's weather timers — it never changes the weather, so weather mods and plugins keep working.
+
+| Key | Default | Range | What it does |
+|---|---|---|---|
+| `weatherEnabled` | `true` | on/off | Master switch for the Weather app. Off: the server stops sending weather data and the app is hidden. |
+| `weatherForecast` | `true` | on/off | Show the forecast (next weather change and chances for the next hours and days). Off: shows only the current weather (useful if you want weather to be a surprise). |
 
 ### Map and location
 
@@ -146,7 +169,13 @@ Players can change a photo at most **10 times per hour**. Admin tools: [`/handyp
   "maxClipsPerPlayer": 50,
   "clipTotalMb": 1024,
   "clipVoiceRecording": true,
-  "allowComputerGifs": false
+  "allowComputerGifs": false,
+  "voiceMessagesEnabled": true,
+  "maxVoiceSeconds": 60,
+  "voiceQuotaMb": 10,
+  "voiceTotalMb": 1024,
+  "weatherEnabled": true,
+  "weatherForecast": true
 }
 ```
 
@@ -173,14 +202,19 @@ They never affect other players, except **Show to others**.
 | **Highlight & cursor** | Wheel highlight | Fluid | Fluid, Calm or Simple (a still border). |
 | | Highlight color | Automatic | A different shade of the accent color, or your own. |
 | | Cursor | Cross | Cross or Hand; only with the phone expanded. |
-| **Sounds** | Interface sounds | On | Taps, alerts, navigation. |
+| **Sounds** | Sound mode | Sound | **Sound**, **Vibrate** (the phone shakes in your hand) or **Silent**; applies to ringtones and notifications. |
+| | Ringtone / Message sound | Style default | Pick from any style or your own OGG/WAV files in `handyphone/ringtones/`. You can also set a ringtone per contact. |
+| | Interface sounds | On | Taps, alerts, navigation. |
 | | Keyboard sound | On | Clicks while typing. |
-| | Volume | 100% | 0% to 100%, all phone sounds. |
+| | Volume | 100% | 0% to 100%, phone UI and alerts. |
+| | Media volume | 70% | 0% to 100%, shared volume for music, video clips and voice messages (also controlled with the phone's side volume keys). |
 | | Phone sounds | Automatic | Which style the sounds come from (looks and sounds can be mixed, e.g. Aero looks with Minimalist sounds). |
 | **Notifications** | Banner at the top | On | Messages, missed calls and live location. Errors and server notices always show. |
 | | Notification sound | On | Plays when a message arrives. |
 | | Icons on the game screen | On, each kind | Small colored dots next to the hotbar, one switch each for **Messages**, **Missed calls**, **Live location** and **scroll.in** (likes and comments). Work even with the phone put away. |
-| **Privacy** | Show to others | On | Other players near you see the phone in your hand (a still image of your style, **never your screen**). Off: nobody sees it; you still see it in third person. |
+| **Privacy** | Show to others | Phone only | **Hidden**, **Phone only** (still picture of your style, never your screen), or **What I'm doing** (shows call, camera, recording, chats, map or scroll.in — never content). |
+| | Hidden number | Hidden | Your own number shows as `•••-•••` in Contacts until you tap the eye button (handy for streamers). |
+| | Voice recording privacy | Private | By default your voice isn't heard nearby or on a call while recording a voice message; turn off to keep it public. |
 | | Copy on this computer | On | Keeps a copy of the photos you take on your computer. Button to open the folder. |
 | **Shortcut key** | Change key | **Z** | Press a key or a mouse button (not left/right click). Shows conflicts with other mods. "Back to default" restores Z. |
 

@@ -3,16 +3,17 @@
 What's coming to Migzu's HandyPhone. There are no dates: this is a one-person project made alongside my studies, so the order can change.
 Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/issues)** or leave a comment on CurseForge.
 
-## 🔨 Next update
+## 🔨 Next update (1.8.0, in development)
 
-- **Video calls**, planned as the highlight of the next update.
-- **"Listen together" mode** for the Music app (play music for friends nearby or on a call).
-- Small improvements: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
+- **Video calls**, the highlight of this update. The front camera shows your character's face (like a selfie) and the back camera shows what you see, and you can switch between them while you play. **Group video calls** are being tested too: they'll come in 1.8.0 if they run well, or in a later update.
+- **Turkish translation**, thanks to WemmOrange.
+- Maybe the **"Listen together" mode** for the Music app (play music for friends nearby or on a call), if there's time.
 
 Coming on **every supported version** (Fabric, NeoForge, Forge and Paper), like every update.
 
 ## 📋 Planned
 
+- Small improvements: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
 - **Minecraft 26.4** (Fabric).
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
 - **Better selfies** and a fix for a small camera glitch with shaders.

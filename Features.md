@@ -21,8 +21,9 @@ You keep walking and the camera still follows your mouse. The item in your main 
 | **Middle click** | Expand the phone to the center of the screen |
 | **Z** | Put the phone away |
 
-A short controls hint shows at the top for 5 seconds (you can turn it off in Settings). Tapping a text field expands the phone automatically.
+A short controls hint shows at the top for 5 seconds (turn it off in Settings > Navigation > Hints on screen). Tapping a text field expands the phone automatically.
 The first time you pull the phone out, a short **welcome tour** helps you pick a style, a wallpaper and your key (replay it in Settings).
+After an update, a short **What's new** tour shows the new features once *(new in 1.8)*; see it again anytime in the About app.
 
 ### Expanded
 
@@ -47,7 +48,7 @@ Choose how much others see in Settings > Privacy (three levels):
 
 ### Volume keys and home screen pages
 
-- **Volume keys and now-playing card** *(new in 1.7)*: real volume buttons on the side of the phone control one shared media volume for music, video clips and voice messages, and a small card beside the phone shows what's playing.
+- **Volume keys and now-playing card** *(new in 1.7)*: real volume buttons on the side of the phone control one shared media volume for music, video clips and voice messages (since 1.8 they show when the phone is expanded, which is when they work), and a small card beside the phone shows what's playing. Its × hides it until the next track; turn it off for good in Settings > Sounds.
 - **Home screen pages** *(new in 1.7)*: the Classic style has pages so new apps never squeeze the icons — scroll, swipe or tap the dots.
 
 ## Apps
@@ -87,6 +88,10 @@ Choose how much others see in Settings > Privacy (three levels):
 - **Recents** tab: made, received and missed calls, with call-back.
 - Calls work from anywhere, and across dimensions unless the owner turned that off. Voices have their own volume slider in Simple Voice Chat ("Phone calls").
 - If the server has no Simple Voice Chat, the app says "Calls unavailable".
+- **Video calls** *(new in 1.8)*: turn on the camera during a call and see each other on the phone screen. The **Flip** button cycles through three cameras:
+  **back** (what you see), **avatar** (your character from the shoulders up, over a softly blurred view of where you are) and **real selfie**. The phone remembers the last one.
+  In real selfie you can keep walking with the phone in your hand. Group calls show up to 4 cameras by default (the server owner can change it). People standing near you only see a normal call screen.
+  Needs HandyPhone 1.8 on the server; the server owner can turn video off.
 
 ### Camera and gallery
 **Camera**
@@ -124,12 +129,14 @@ New in 1.6. In the Camera, switch from **PHOTO** to **VIDEO** (only if the serve
 
 ### Map *(real terrain needs squaremap on the server)*
 - Drag to pan, wheel to zoom. Shows **your position, direction you look at, coordinates, biome and dimension**. Without squaremap, a plain grid is shown and the app says so.
+- Since 1.8 the server owner can hide the coordinates (the numbers only: terrain, friends, places and routes stay) or turn the Map off.
 - **Share your live location** with contacts or a group for 15 min, 1 h or 8 h. It is never saved, and stops when you leave the game.
 - **Saved places** with colors; edit them, forward one to a chat. Tap **"Go here"** and an arrow and distance show in the game HUD, plus a **beam of light** in the world (only within render distance).
 
 ### scroll.in *(the server's public photo feed)*
 Share the best photos you took with **everyone on the server**.
 - **Feed:** the newest posts first. Each post shows the photo, the author's **Minecraft name** (never the phone number), the caption, likes and comments.
+  Since 1.8 new posts appear at the top **live**, without reopening the app, and photos and clip covers load sharp.
 - **Post:** tap **+ Post**, choose a photo or clip from your gallery, write a caption (up to 256 characters) and post. Since 1.5 pictures from the computer are accepted by default
   (the server owner can limit it to photos **taken with the Camera**). Each photo can be posted once. A post **never says where the photo was taken**. A clip **plays inside the post** when you tap it.
 - **Activity:** the heart at the top lists the likes and comments on your posts from this session; tap one to open the post. The server doesn't store these, so what happens while you are offline is not shown.
@@ -156,7 +163,7 @@ Style, accent color, **wallpaper** (ready-made ones, a photo from your Gallery, 
 (a cross, or a pixel-art hand), **sounds, ringtones and sound modes** (pick ringtones and message sounds from any style or your own OGG/WAV files in `handyphone/ringtones/`, and switch between **Sound**, **Vibrate** — where the phone shakes in your hand — and **Silent**), notifications (including the dots next to the hotbar), privacy, the shortcut key and the welcome tour. Every option is listed in [Configuration](Configuration#player-settings-app-inside-the-phone).
 
 ### About
-Version, author and links. **Supporters** (people who support the project on Ko-fi) is a page inside About.
+Version, author and links. **Supporters** (people who support the project on Ko-fi) is a page inside About, and so is **What's new** (since 1.8).
 
 ## Looks and sounds
 
@@ -164,4 +171,4 @@ Four styles, each with its own sounds: **Classic** (2009), **Aero** (2012), **Mi
 
 ## Languages
 
-English, Português, Español, Français, Deutsch and Русский; the phone follows your game language. Translations other than English and Portuguese were made with AI help and may have mistakes. Corrections are welcome (open an issue on GitHub).
+English, Português, Español, Français, Deutsch, Русский and **Türkçe** (new in 1.8, translated by WemmOrange); the phone follows your game language. Spanish, French, German and Russian were made with AI help and may have mistakes. Corrections are welcome (open an issue on GitHub).

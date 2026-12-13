@@ -90,6 +90,8 @@ New in 1.7. The Weather app only **reads** the world's weather timers — it nev
 | `mapTilesEnabled` | `true` | on/off | Deliver squaremap tiles to the Map app. Squaremap shows everything explored, including hidden bases: turn this off, or use `mapRadiusBlocks`, if that is a problem. |
 | `mapRadiusBlocks` | `0` | 0 to 30,000,000 | Only deliver tiles that touch a square of this radius (in blocks) around the player's **current** position. `0` = no limit. **The real minimum is about 512 blocks** (the smallest tile): a value like 64 does *not* show "only 64 blocks"; the whole 512x512 region touching the square is delivered. |
 | `maxSavedPlaces` | `32` | 1 to 100 | Saved places per player. |
+| `mapEnabled` | `true` | on/off | New in 1.8. The Map app. Off: the Map disappears from every phone and the server sends no map tiles. Location messages and live location keep their own options above. |
+| `mapShowCoordinates` | `true` | on/off | New in 1.8. Off: the phone hides the **coordinates** (the position numbers) in the Map, saved places and locations. Terrain, friends, saved places and routes stay. The vanilla `reducedDebugInfo` game rule hides them too. A convenience, not protection: a modified client always knows its own position. |
 
 Live location sharing is **never written to disk**: a restart, leaving the game, expiry or stopping it ends it.
 
@@ -103,6 +105,13 @@ Calls need **Simple Voice Chat** on the server and on the players. See [Server S
 | `crossDimensionCalls` | `true` | on/off | Voices carry across dimensions. Off: people only hear each other in the same dimension. |
 | `maxCallParticipants` | `8` | 2 to 32 | People at once in a **group** call. Two-person calls are not affected. |
 | `ringSeconds` | `30` | 5 to 120 | How long a call rings before it becomes "not answered". |
+| `videoCallsEnabled` | `true` | on/off | New in 1.8. Video calls (the camera during a call). Off: calls stay voice only. |
+| `maxVideoParticipants` | `4` | 2 to 8 | New in 1.8. How many people can have the camera on in one call; the rest of a group call stays on voice. The server's upload grows with the square of this number. |
+| `videoMaxKBps` | `160` | 32 to 1024 | New in 1.8. The most each player can send for their camera, in KB/s. |
+
+**Video calls (new in 1.8):** the server relays each camera only to the other people in the same answered call (never between blocked players, never across dimensions when
+`crossDimensionCalls` is off) and stores nothing on disk. At the default quality (240x135, 15 fps) each camera uses about 75 to 105 KB/s, sent once to each other person in the call;
+in a group of 3 or more it drops to 160x90 at 10 fps, about 38 KB/s. Players near someone on a video call only see a normal call screen.
 
 ### scroll.in
 
@@ -115,6 +124,8 @@ scroll.in is the public photo feed (new in 1.4). See [Features](Features#scrolli
 | `feedPhotoSource` | `"any"` | `"camera"` or `"any"` | Which photos and clips can be posted. `any` (the default since 1.5) = also pictures uploaded from the computer. `camera` = only photos taken with the phone's Camera (the server stamped where they were taken and they weren't declared as coming from the computer). Any other value becomes `camera`. **Like `allowComputerUpload`, this is a convenience, not protection:** a modified client can claim a picture came from the camera. A config file created by 1.4 keeps the `"camera"` written in it: change it by hand if you want the new default. |
 | `feedPostsPerDay` | `10` | 1 to 200 | Posts per player in any 24 hours. |
 | `feedMaxPosts` | `2000` | 10 to 10,000 | Posts on the whole server. Past this, the **oldest** posts leave the feed (the photo stays in its owner's gallery). |
+
+Since 1.8, new posts are sent live to the online players who can see them (about 100 bytes per player), so the feed updates without reopening the app.
 
 Posts **reference** the photo (or clip) in the owner's gallery (no copy), so they count toward that player's quota, and deleting it removes the post. Since 1.6 a post can hold a clip, which plays inside the post.
 A post never carries where the photo was taken. Fixed limits (not configurable): caption 256 characters, comment 150; comments **6 per minute and 60 per hour** per player;
@@ -154,10 +165,15 @@ Players can change a photo at most **10 times per hour**. Admin tools: [`/handyp
   "mapTilesEnabled": true,
   "mapRadiusBlocks": 1024,
   "maxSavedPlaces": 32,
+  "mapEnabled": true,
+  "mapShowCoordinates": true,
   "callsEnabled": true,
   "crossDimensionCalls": false,
   "maxCallParticipants": 6,
   "ringSeconds": 30,
+  "videoCallsEnabled": true,
+  "maxVideoParticipants": 4,
+  "videoMaxKBps": 160,
   "publicFeed": true,
   "feedPhotoSource": "camera",
   "feedPostsPerDay": 5,
@@ -198,7 +214,7 @@ They never affect other players, except **Show to others**.
 | | Replay introduction | | Shows the welcome tour again (it appears once, the first time you pull out the phone). |
 | **Navigation** | Scroll speed | 100% | 50% to 200%. |
 | | Sway while walking | 10% | 0% to 100%. How much of the walking bob the phone in hand keeps (low = steadier). |
-| | Controls hint | On | The short hint shown when you take the phone out. |
+| | Hints on screen | On | The help text at the top of the screen (how to use the phone, and with the phone expanded). Turn off once you know the controls. |
 | **Highlight & cursor** | Wheel highlight | Fluid | Fluid, Calm or Simple (a still border). |
 | | Highlight color | Automatic | A different shade of the accent color, or your own. |
 | | Cursor | Cross | Cross or Hand; only with the phone expanded. |
@@ -207,7 +223,8 @@ They never affect other players, except **Show to others**.
 | | Interface sounds | On | Taps, alerts, navigation. |
 | | Keyboard sound | On | Clicks while typing. |
 | | Volume | 100% | 0% to 100%, phone UI and alerts. |
-| | Media volume | 70% | 0% to 100%, shared volume for music, video clips and voice messages (also controlled with the phone's side volume keys). |
+| | Media volume | 70% | 0% to 100%, shared volume for music, video clips and voice messages (also controlled with the phone's side volume keys, which appear when the phone is expanded). |
+| | "Now playing" card | On | The music card beside the phone. Its × hides it until the next track; turning this off hides it for good. |
 | | Phone sounds | Automatic | Which style the sounds come from (looks and sounds can be mixed, e.g. Aero looks with Minimalist sounds). |
 | **Notifications** | Banner at the top | On | Messages, missed calls and live location. Errors and server notices always show. |
 | | Notification sound | On | Plays when a message arrives. |

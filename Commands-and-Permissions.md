@@ -2,7 +2,7 @@
 
 HandyPhone has one command, `/handyphone`. Its subcommands are **moderation tools** for server staff; players have no commands
 (everything else happens inside the phone). The first four act on a player's phone; `post` and `reports` act on **scroll.in**, the public photo feed (new in 1.4);
-`clip remove` (new in 1.6) removes a video clip; `avatar` (new in 1.5) removes profile photos.
+`clip remove` (new in 1.6) removes a video clip; `avatar` (new in 1.5) removes profile photos; `number` (new in 1.8) changes a player's phone number.
 
 ```
 /handyphone mute <player> [minutes]
@@ -15,6 +15,7 @@ HandyPhone has one command, `/handyphone`. Its subcommands are **moderation tool
 /handyphone clip remove <id>
 /handyphone avatar remove <player>
 /handyphone avatar remove-group <id>
+/handyphone number <player> <number|random>
 ```
 
 ## Who can use them
@@ -205,6 +206,18 @@ New in 1.5. Takes down **profile photos**. `avatar remove <player>` removes both
 The photo a player *chose* stays in their gallery: only the profile photo goes. Nothing stops them from setting another one: use `mute` for that.
 **The evidence is archived first; if the archive can't be written, nothing is removed.** It goes to `moderacao/<yyyyMMdd-HHmmss>-fotos-de-perfil-<player uuid>/` or
 `moderacao/<yyyyMMdd-HHmmss>-foto-do-grupo-<id>/`. Results: `Profile photos removed. Evidence kept in <folder>`, `Group photo removed.`, or `This account has no profile photo.`
+
+## `number`
+
+```
+/handyphone number <player> <number|random>
+```
+
+New in 1.8. Changes a player's **phone number**. The new number has **3 to 9 digits** and can't start with 0; `random` draws one the same way as for a new account.
+Chats, groups, contacts and call history move to the new number. The **old number is retired for good**: it's saved in `accounts.json` and never handed out again, so nobody can take over someone's old number.
+Players who are online get the change right away.
+Results: `Number changed: <old> → <new>. The old number is retired.`, `That player already has the number <n>.`, `The number <n> is taken or retired.` or
+`The number must have 3 to 9 digits and can't start with 0.`
 
 ## Server log
 

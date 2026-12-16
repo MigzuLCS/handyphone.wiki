@@ -9,6 +9,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 ## 📋 Planned
 
+- **Paper plugin for Minecraft 26.4** (for now, play 26.4 with a Fabric server).
 - The **"Listen together" mode** for the Music app (play music for friends nearby or on a call).
 - Small improvements: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.

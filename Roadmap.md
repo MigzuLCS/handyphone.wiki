@@ -3,17 +3,14 @@
 What's coming to Migzu's HandyPhone. There are no dates: this is a one-person project made alongside my studies, so the order can change.
 Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/issues)** or leave a comment on CurseForge.
 
-## 🔨 Next update (1.8.1)
+## 🔨 Next update
 
-- A **better welcome tour** that shows how to use each feature, including profile photos.
-- **BlueMap** support in the Map app (also brings real terrain to Minecraft 26.4).
-- **Fixed:** the volume keys now also change a clip or voice message that is already playing.
+- Being decided. It will come from the list below.
 
 ## 📋 Planned
 
 - The **"Listen together" mode** for the Music app (play music for friends nearby or on a call).
 - Small improvements: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
-- **Minecraft 26.4** (Fabric).
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
 - **Better selfies** and a fix for a small camera glitch with shaders.
 - **scroll.in:** several photos in one post.
@@ -33,6 +30,8 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 | Version | Highlights |
 |---|---|
+| 1.8.1 | **Full app tour** (a tip the first time you open each app, chapters in About), **BlueMap** terrain in the Map app, volume keys for all phone media, **fix for Paper servers with big modpacks** (2 plugin channels instead of 103) |
+| 1.8.0 Fabric 26.4 | Every 1.8.0 feature on Minecraft 26.4 |
 | 1.8.0 | **Video calls** (back camera, avatar or real selfie; group calls with up to 4 cameras), What's new tour, Map options for servers, live scroll.in, sharper feed, `/handyphone number`, Turkish translation |
 | 1.7.0 | Voice messages, ringtones and sound modes, Weather app, show what you're doing, Music app with volume keys, hidden number, home screen pages |
 | 1.6.0 Fabric and NeoForge 1.21.11 | Every 1.6.0 feature on Minecraft 1.21.11 |

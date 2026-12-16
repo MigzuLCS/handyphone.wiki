@@ -25,6 +25,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - Map support for Dynmap, besides squaremap and BlueMap.
 - A shared notes and checklist app.
 - A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
+- Use the phone in your offhand, keeping your main hand free.
 
 ## ✅ Already out
 

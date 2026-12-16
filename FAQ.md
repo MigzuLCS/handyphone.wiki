@@ -62,7 +62,13 @@ and commenting; `wipe` removes everything they posted. See [Moderation and Priva
 No, it's a convenience. A modified client can still declare an upload as a camera photo. What actually limits abuse is the server's validation (decoded and re-encoded JPEG, max 640 px / 200 KB), the quota and the rate limits.
 
 **The map shows only a grid.**
-You need **squaremap** on the server (or on whoever hosts the world). On an older world, run `/map fullrender` once. On a new world wait about a minute. Also check `mapTilesEnabled` and `mapRadiusBlocks`.
+You need **squaremap** or, since 1.8.1, **BlueMap** on the server (or on whoever hosts the world). With squaremap on an older world, run `/map fullrender` once; on a new world wait about a minute. With BlueMap, wait for it to render (`/bluemap` shows the progress) and check it stores maps as files (the default). Also check `mapTilesEnabled`, `mapRadiusBlocks` and `mapSource`.
+
+**The map has holes or half-drawn squares (BlueMap).**
+If the server stopped while BlueMap was rendering, some of its tiles can stay half drawn. Run `/bluemap force-update` once.
+
+**Something I built doesn't show up on the map yet (BlueMap).**
+BlueMap redraws only after the world saves the chunk and its own queue gets to it, so it takes a few minutes. Server owners can speed it up in BlueMap's `core.conf`: `update-cooldown: 10` (or 15, in recent BlueMap versions) and a higher `render-thread-count`. On Minecraft 1.21.1, BlueMap 5.7 only updates when the server saves the world; squaremap is recommended there.
 
 **Calls say "unavailable".**
 Calls need **Simple Voice Chat** on the server and on the player, and `callsEnabled` must be `true`. The server relays the audio; HandyPhone doesn't record it.

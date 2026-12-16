@@ -87,7 +87,9 @@ New in 1.7. The Weather app only **reads** the world's weather timers — it nev
 |---|---|---|---|
 | `locationMessagesEnabled` | `true` | on/off | Sending your location (current or a pinned spot) in a message. Off: refused, options hidden. |
 | `liveLocationEnabled` | `true` | on/off | Sharing live location (15 min, 1 h or 8 h). Off: refused, option hidden. |
-| `mapTilesEnabled` | `true` | on/off | Deliver squaremap tiles to the Map app. Squaremap shows everything explored, including hidden bases: turn this off, or use `mapRadiusBlocks`, if that is a problem. |
+| `mapTilesEnabled` | `true` | on/off | Deliver map terrain (from squaremap or BlueMap) to the Map app. Both show everything already rendered, including hidden bases: turn this off, or use `mapRadiusBlocks`, if that is a problem. |
+| `mapSource` | `auto` | `auto`, `bluemap`, `squaremap` | New in 1.8.1. Where the terrain comes from. `auto`: BlueMap when it has rendered anything for that dimension, otherwise squaremap. `bluemap` or `squaremap`: only that one. See [Server Setup](Server-Setup#bluemap-real-terrain-in-the-map-app). |
+| `bluemapMaps` | `{}` | dimension → map id | New in 1.8.1. Pick the BlueMap map of a dimension by hand, for example `{"minecraft:overworld": "world"}` (the id is the name of the map's `.conf` file in BlueMap's `maps/` folder). Only needed when a world has several BlueMap maps (a caves map, say) or on a multiworld server. |
 | `mapRadiusBlocks` | `0` | 0 to 30,000,000 | Only deliver tiles that touch a square of this radius (in blocks) around the player's **current** position. `0` = no limit. **The real minimum is about 512 blocks** (the smallest tile): a value like 64 does *not* show "only 64 blocks"; the whole 512x512 region touching the square is delivered. |
 | `maxSavedPlaces` | `32` | 1 to 100 | Saved places per player. |
 | `mapEnabled` | `true` | on/off | New in 1.8. The Map app. Off: the Map disappears from every phone and the server sends no map tiles. Location messages and live location keep their own options above. |

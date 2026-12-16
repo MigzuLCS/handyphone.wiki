@@ -27,7 +27,7 @@ This wiki is written for **server owners first** (setup, config, commands, priva
 | Server, option A | A server with the HandyPhone mod, on the **same Minecraft version and loader** as the players |
 | Server, option B | A **Paper 26.3** server with the **HandyPhone plugin** (server side only; players use the Fabric 26.3 mod) |
 | Optional: voice calls | [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) on the server **and** on every player |
-| Optional: real terrain in the Map app | [squaremap](https://modrinth.com/plugin/squaremap) on the server (or on whoever hosts the world) |
+| Optional: real terrain in the Map app | [squaremap](https://modrinth.com/plugin/squaremap) or, since 1.8.1, [BlueMap](https://modrinth.com/plugin/bluemap) on the server (or on whoever hosts the world) |
 | Works with | Sodium and Iris (shaders included); Oculus and Embeddium on Forge 1.20.1 |
 
 Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.11, 1.21.1 or 1.20.1. See the [FAQ](FAQ).

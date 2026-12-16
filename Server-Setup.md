@@ -8,7 +8,7 @@ HandyPhone runs on **Fabric 26.3, 1.21.11, 1.21.1 and 1.20.1**, **NeoForge 1.21.
 | Config file | `config/handyphone-server.json` | `plugins/HandyPhone/handyphone-server.json` |
 | Data | `<world>/handyphone/` | `<world>/handyphone/` (same format) |
 | Admin commands | op level 3 (the vanilla admin level) | permission `handyphone.admin` (default: op) |
-| Optional add-ons | Simple Voice Chat, squaremap (the build for your loader) | Simple Voice Chat, squaremap (both soft dependencies) |
+| Optional add-ons | Simple Voice Chat, squaremap or BlueMap (the build for your loader) | Simple Voice Chat, squaremap or BlueMap (soft dependencies) |
 
 The server code is the same everywhere, so features and data are identical. On 26.3 you can switch between Fabric and Paper and keep everything.
 
@@ -16,7 +16,7 @@ The server code is the same everywhere, so features and data are identical. On 2
 
 1. Use **Minecraft 26.3** with **Java 25**, **1.21.11** or **1.21.1** with **Java 21**, or **1.20.1** with **Java 17**, and a recent **Fabric Loader**.
 2. Put **Fabric API** for that version and the HandyPhone jar for it (`handyphone-<version>-fabric-26.3.jar`, `-fabric-1.21.11.jar`, `-fabric-1.21.1.jar` or `-fabric-1.20.1.jar`) in `mods/`.
-3. (Optional) Add **Simple Voice Chat** (for calls) and **squaremap** (for the Map app terrain). See [Optional add-ons](#optional-add-ons).
+3. (Optional) Add **Simple Voice Chat** (for calls) and **squaremap** or **BlueMap** (for the Map app terrain). See [Optional add-ons](#optional-add-ons).
 4. Start the server. On first start it creates `config/handyphone-server.json` with the defaults (see [Configuration](Configuration)) and
    `<world>/handyphone/` for the data.
 5. Players install the same mod on their client (Fabric Loader + Fabric API + HandyPhone).
@@ -25,13 +25,13 @@ The server code is the same everywhere, so features and data are identical. On 2
 
 1. Use **Minecraft 1.21.11 or 1.21.1 + NeoForge** with Java 21, or **Minecraft 1.20.1 + Forge** with Java 17.
 2. Put the HandyPhone jar for that loader (`handyphone-<version>-neoforge-1.21.11.jar`, `handyphone-<version>-neoforge-1.21.1.jar` or `handyphone-<version>-forge-1.20.1.jar`) in `mods/`.
-3. (Optional) Add the NeoForge or Forge builds of **Simple Voice Chat** and **squaremap**.
+3. (Optional) Add the NeoForge or Forge builds of **Simple Voice Chat** and **squaremap** or **BlueMap**.
 4. Start the server: config and data go in the same places as on Fabric. Commands are the same (op level 3).
 5. Players install the same jar on their client.
 
 Pasting an image with Ctrl+V isn't available on 1.21.11, 1.21.1 and 1.20.1 (Fabric too) (dragging the file into the game window works).
 
-Singleplayer works out of the box, and so does a LAN world: whoever **hosts** runs the phone service (and, for the real-terrain map, needs squaremap).
+Singleplayer works out of the box, and so does a LAN world: whoever **hosts** runs the phone service (and, for the real-terrain map, needs squaremap or BlueMap).
 
 ## Paper server
 
@@ -82,6 +82,24 @@ Things that differ on Paper:
 - The Map app only shows the dimension the player is in.
 - squaremap shows **everything already explored**, including hidden bases. Limit it with `mapTilesEnabled` / `mapRadiusBlocks`
   (see [Configuration](Configuration#map-and-location)).
+
+### BlueMap (real terrain in the Map app)
+
+*New in 1.8.1.*
+- Install it **where the world is hosted**, like squaremap. HandyPhone reads the low-resolution tiles BlueMap already renders (one pixel per block up close)
+  and adds the relief from BlueMap's height data. It renders nothing itself. It also brings real terrain to **Minecraft 26.4**, which has no squaremap yet.
+- BlueMap must store its maps as **files** (the default, `bluemap/web/maps`). With SQL storage, or another storage folder, the phone can't read them and uses squaremap.
+- **Both installed?** `mapSource` decides ([Configuration](Configuration#map-and-location)). With `auto` (the default), BlueMap is used as soon as it has rendered
+  anything for that dimension, even if squaremap has more; set `mapSource` to `squaremap` until BlueMap finishes, or to keep the squaremap style.
+- Each dimension uses its BlueMap map. If a world has several (a caves map, say), the first in BlueMap's order is used; pick another with `bluemapMaps`.
+  The server log says which map it chose ("BlueMap map for minecraft:overworld: ...").
+- If the server stops while BlueMap is rendering, some tiles can stay half drawn: run `/bluemap force-update` once.
+- **Updates take a few minutes.** BlueMap only redraws a chunk after the game saves it to disk, then waits `update-cooldown` (60 s by default) and its
+  render queue, so a new build shows up on the phone a few minutes later (the Map says so with a small line). For faster updates, set
+  `update-cooldown: 10` to `15` (recent BlueMap versions; older ones have no such option) and raise `render-thread-count` (for example to `2`) in BlueMap's `core.conf`; both cost more server CPU.
+- **Minecraft 1.21.1:** BlueMap 5.7 only updates the Map when the server saves the world; on this version we recommend squaremap.
+- Like squaremap, the Map shows **everything already rendered to every player**, even if your BlueMap web map was only for admins. Limit it with
+  `mapTilesEnabled` / `mapRadiusBlocks`.
 
 ## First-start checklist
 

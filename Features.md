@@ -127,8 +127,9 @@ New in 1.6. In the Camera, switch from **PHOTO** to **VIDEO** (only if the serve
   puts the GIF itself on the clipboard (a file copied in Explorer does not work, and copying an image from a browser usually gives a still picture). **Animated WebP** is not supported.
   Server owners can turn GIFs off (`allowComputerGifs`).
 
-### Map *(real terrain needs squaremap on the server)*
-- Drag to pan, wheel to zoom. Shows **your position, direction you look at, coordinates, biome and dimension**. Without squaremap, a plain grid is shown and the app says so.
+### Map *(real terrain needs squaremap or BlueMap on the server)*
+- Drag to pan, wheel to zoom. Shows **your position, direction you look at, coordinates, biome and dimension**. Without squaremap or BlueMap, a plain grid is shown and the app says so.
+- Since 1.8.1 the terrain can come from **BlueMap** too (with relief), which also brings real terrain to Minecraft 26.4.
 - Since 1.8 the server owner can hide the coordinates (the numbers only: terrain, friends, places and routes stay) or turn the Map off.
 - **Share your live location** with contacts or a group for 15 min, 1 h or 8 h. It is never saved, and stops when you leave the game.
 - **Saved places** with colors; edit them, forward one to a chat. Tap **"Go here"** and an arrow and distance show in the game HUD, plus a **beam of light** in the world (only within render distance).

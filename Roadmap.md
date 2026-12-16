@@ -6,6 +6,8 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 ## 🔨 Next update (1.8.1)
 
 - A **better welcome tour** that shows how to use each feature, including profile photos.
+- **BlueMap** support in the Map app (also brings real terrain to Minecraft 26.4).
+- **Fixed:** the volume keys now also change a clip or voice message that is already playing.
 
 ## 📋 Planned
 
@@ -23,7 +25,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - Let other mods add their own apps to the phone.
 - Official add-ons, like a bank app for SMP economies or a link to the Create mod.
 - Phone cases and colors.
-- Map support for BlueMap or Dynmap, besides squaremap.
+- Map support for Dynmap, besides squaremap and BlueMap.
 - A shared notes and checklist app.
 - A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
 

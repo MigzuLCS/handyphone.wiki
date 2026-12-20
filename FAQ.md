@@ -100,6 +100,9 @@ No. Every player always has a phone. Press **Z**.
 **What if another mod uses Z?**
 The phone tells you in chat. Change the key in Controls, or in the phone: Settings > Shortcut key.
 
+**The phone gets blurry when I expand it to type (Minecraft 1.20.1).**
+That's the **Blur+** mod (common in big modpacks, like Prominence II). On 1.20.1 it blurs everything behind any menu, including the phone. Open `config/blur.json` in your instance folder, add `"dev.migzu.handyphone"` to the `blurExclusions` list and restart the game. On 1.21 and newer this doesn't happen.
+
 **Can I use it while walking?**
 Yes: the phone stays in your hand and the camera follows the mouse. Scroll to move the highlight, left click to tap, right click to go back, middle click to expand it for typing. See [Features](Features).
 

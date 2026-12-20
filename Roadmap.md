@@ -11,9 +11,9 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 - **Paper plugin for Minecraft 26.4** (for now, play 26.4 with a Fabric server).
 - The **"Listen together" mode** for the Music app (play music for friends nearby or on a call).
-- Small improvements: edit the caption of your scroll.in posts, report messages to moderators, and an option to only receive messages from your contacts.
+- Small improvements: edit the caption of your scroll.in posts, report messages to moderators, an option to only receive messages from your contacts, and a way to clear a pin on the Map.
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
-- **Better selfies** and a fix for a small camera glitch with shaders.
+- **Better selfies** (including switching between the selfie and back camera while recording) and a fix for small camera glitches with shaders.
 - **scroll.in:** several photos in one post.
 - **Save clips as MP4** on your computer.
 - **Chinese, Japanese and Korean** text on the phone.
@@ -30,6 +30,10 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - **Custom keybinds** for the phone (open, expand, take a photo, scroll, go back), changeable in Controls, and a choice of whether the phone opens expanded or in your hand.
 - **Better compatibility with mods that change the hand** (like Punchy, Origins and Figura), and an optional mode that shows the phone in the corner of the screen.
 - A server option to **lock the phone's look** (one theme for everyone, or some themes turned off).
+- Add someone to your contacts straight from a group chat.
+- **@mentions** in group chats, with a notification for whoever was mentioned.
+- **Folders** in the Gallery and the Music app.
+- More server options for clips (quality, size and length) and limits per player.
 - Map follows player rotation and has a north, south, west and east marks.
 
 ## ✅ Already out

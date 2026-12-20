@@ -33,7 +33,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - Add someone to your contacts straight from a group chat.
 - **@mentions** in group chats, with a notification for whoever was mentioned.
 - **Folders** in the Gallery and the Music app.
-- More server options for clips (quality, size and length) and limits per player.
+- More server options for clips (quality, size, length and a higher frame rate) and limits per player.
 - Map follows player rotation and has a north, south, west and east marks.
 
 ## ✅ Already out

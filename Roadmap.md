@@ -27,6 +27,9 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - A shared notes and checklist app.
 - A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
 - Use the phone in your offhand, keeping your main hand free.
+- **Custom keybinds** for the phone (open, expand, take a photo, scroll, go back), changeable in Controls, and a choice of whether the phone opens expanded or in your hand.
+- **Better compatibility with mods that change the hand** (like Punchy, Origins and Figura), and an optional mode that shows the phone in the corner of the screen.
+- A server option to **lock the phone's look** (one theme for everyone, or some themes turned off).
 - Map follows player rotation and has a north, south, west and east marks.
 
 ## ✅ Already out

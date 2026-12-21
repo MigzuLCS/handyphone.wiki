@@ -6,7 +6,7 @@
 Yes. The server stores everything and delivers messages. On a **Fabric**, **NeoForge** or **Forge** server install the mod; on a **Paper** server install the HandyPhone plugin. Players always need the mod for their version and loader. See [Server Setup](Server-Setup).
 
 **Which versions and servers are supported?**
-Fabric 26.3, 1.21.11, 1.21.1 and 1.20.1, NeoForge 1.21.11 and 1.21.1, and Forge 1.20.1 (mod on the server and the players), and Paper 26.3 (plugin; players use the Fabric mod). Spigot, Folia, `/reload` on Paper and Bedrock aren't supported.
+Fabric 26.4 (also 26.4.1), 26.3, 1.21.11, 1.21.1 and 1.20.1, NeoForge 1.21.11 and 1.21.1, and Forge 1.20.1 (mod on the server and the players), and Paper 26.4, 26.3 and 1.21.11 (plugin; players use the mod for that version). Paper 26.4 itself is still an alpha build. Spigot, Folia, `/reload` on Paper and Bedrock aren't supported.
 
 **Where are the settings?**
 `config/handyphone-server.json` on Fabric, NeoForge and Forge, `plugins/HandyPhone/handyphone-server.json` on Paper. See [Configuration](Configuration). Changes need a server restart.
@@ -62,7 +62,7 @@ and commenting; `wipe` removes everything they posted. See [Moderation and Priva
 No, it's a convenience. A modified client can still declare an upload as a camera photo. What actually limits abuse is the server's validation (decoded and re-encoded JPEG, max 640 px / 200 KB), the quota and the rate limits.
 
 **The map shows only a grid.**
-You need **squaremap** or, since 1.8.1, **BlueMap** on the server (or on whoever hosts the world). With squaremap on an older world, run `/map fullrender` once; on a new world wait about a minute. With BlueMap, wait for it to render (`/bluemap` shows the progress) and check it stores maps as files (the default). Also check `mapTilesEnabled`, `mapRadiusBlocks` and `mapSource`.
+You need **squaremap** or, since 1.8.1, **BlueMap** on the server (or on whoever hosts the world). With squaremap on an older world, run `/map fullrender` once; on a new world wait about a minute. With BlueMap, first set `accept-download: true` in its `core.conf` (it renders nothing until then), then wait for it to render (`/bluemap` shows the progress) and check it stores maps as files (the default). Also check `mapTilesEnabled`, `mapRadiusBlocks` and `mapSource`.
 
 **The map has holes or half-drawn squares (BlueMap).**
 If the server stopped while BlueMap was rendering, some of its tiles can stay half drawn. Run `/bluemap force-update` once.

@@ -9,7 +9,6 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 ## 📋 Planned
 
-- **Paper plugin for Minecraft 26.4** (for now, play 26.4 with a Fabric server).
 - The **"Listen together" mode** for the Music app (play music for friends nearby or on a call).
 - Small improvements: edit the caption of your scroll.in posts, report messages to moderators, an option to only receive messages from your contacts, and a way to clear a pin on the Map.
 - **New phone models:** different phones (like a flip phone), each with its own look and animations, visible to everyone around you.
@@ -40,6 +39,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 
 | Version | Highlights |
 |---|---|
+| 1.8.2 | Fixes: no more freeze the first time you pull out the phone, scroll.in clips stay inside the list, easier to stop a route on the Map, Ctrl+V image paste on Windows, squaremap first when a server has both maps. **Paper plugin for 26.4**, and the Fabric 26.4 mod also runs on 26.4.1 |
 | 1.8.1 | **Full app tour** (a tip the first time you open each app, chapters in About), **BlueMap** terrain in the Map app, volume keys for all phone media, **fix for Paper servers with big modpacks** (2 plugin channels instead of 103) |
 | 1.8.0 Fabric 26.4 | Every 1.8.0 feature on Minecraft 26.4 |
 | 1.8.0 | **Video calls** (back camera, avatar or real selfie; group calls with up to 4 cameras), What's new tour, Map options for servers, live scroll.in, sharper feed, `/handyphone number`, Turkish translation |

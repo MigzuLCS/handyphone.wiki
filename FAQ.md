@@ -80,9 +80,9 @@ The smallest map tile is 512 blocks, so the effective minimum is about 512.
 It shouldn't: the phone costs nothing for players who have it put away, saving runs off the main thread, and a player's packets are budgeted. If you see an issue, open one on GitHub with your `latest.log`.
 
 **Paper says I'm over the plugin channel limit.**
-The plugin registers 84 channels per player and Paper's default limit is 128, so a big modpack on the client can reach it. Start Paper with `-Dpaper.pluginMessageChannelLimit=256` (any number works).
+Update to 1.8.1 or newer on the server **and** on the players: the phone then uses 2 channels per player instead of 103. Paper's default limit is 128, so a big modpack can still reach it with older versions or because of other mods. In that case, start Paper with `-Dpaper.pluginMessageChannelLimit=256` on Paper 26.x, or `-Dpaper.disableChannelLimit=true` on Paper 1.21.11.
 
-**Do old clients still work on a 1.6 server?**
+**Do old clients still work on a newer server?**
 Yes, from 1.0.2-beta on: they just don't get the new features. Players on 1.5 or older see a clip in a chat or on scroll.in as its thumbnail picture, and older clients don't see group invites or profile photos.
 Don't downgrade a server from 1.5 to 1.4 after players joined groups by invite (1.4 would show them the older history).
 
@@ -128,7 +128,7 @@ Yes. The camera works and the Gallery becomes "On this computer". There is no me
 No. Everything lives on the server you're playing on: your number, chats, photos and calls. Connecting players between servers would need HandyPhone's own servers running all the time, plus a lot of work on security, and that's too much for a project made by one person. So it isn't planned for now.
 
 **What languages are available?**
-English, Português, Español, Français, Deutsch and Русский (the phone follows your game language). Translations other than English and Portuguese were made with AI help; mistakes can be reported on GitHub.
+English, Português, Español, Français, Deutsch, Русский and Türkçe (the phone follows your game language). Turkish was translated by WemmOrange. Spanish, French, German and Russian were made with AI help; mistakes can be reported on GitHub.
 
 **Does it work with shaders?**
 Yes, with Iris and Sodium. With a shader, the Camera app shows the phone without the shader's shading while it's open.
@@ -137,7 +137,7 @@ Yes, with Iris and Sodium. With a shader, the Camera app shows the phone without
 Yes, as long as the pack downloads the mod from Modrinth or CurseForge (don't re-upload the file). Videos and add-ons are welcome: credit the mod and link to it. See the license in the repository for details.
 
 **Forge, NeoForge, Bedrock, older Minecraft?**
-Fabric on 26.3, 1.21.11, 1.21.1 and 1.20.1, NeoForge on 1.21.11 and 1.21.1, and Forge on 1.20.1, all with the same features (on 1.21.11, 1.21.1 and 1.20.1, Ctrl+V image paste isn't available: drag the file into the window). Bedrock isn't planned.
+Fabric on 26.4, 26.4.1, 26.3, 1.21.11, 1.21.1 and 1.20.1, NeoForge on 1.21.11 and 1.21.1, and Forge on 1.20.1, all with the same features (on 1.21.11, 1.21.1 and 1.20.1, Ctrl+V image paste isn't available: drag the file into the window). Bedrock isn't planned.
 
 ## Where to get help
 

@@ -44,7 +44,7 @@ Singleplayer works out of the box, and so does a LAN world: whoever **hosts** ru
 Things that differ on Paper:
 
 - **Players without the mod do not get a phone** (no number is created for them; this is the same on Fabric).
-- **Plugin channel limit.** HandyPhone 1.8 uses **103** plugin-messaging channels (97 in 1.7), and Paper allows **128** per player by default. On a big modpack or alongside other plugins that register many channels, raise it by adding `-Dpaper.pluginMessageChannelLimit=256` (or any higher `N`) to your server start command.
+- **Plugin channel limit.** Since 1.8.1, HandyPhone uses only **2** plugin-messaging channels when the server and the player both have 1.8.1 or newer (103 with older versions). Paper allows **128** per player by default. If a big modpack still goes over it, add this to your server start command: `-Dpaper.pluginMessageChannelLimit=256` on Paper 26.x, or `-Dpaper.disableChannelLimit=true` on Paper 1.21.11.
 - **AuthMe integration (optional, 1.7).** If **AuthMe** is installed, HandyPhone waits for the player to run `/login`. Before logging in, the player cannot use the phone and is treated as offline (calls ring out, messages wait), so nobody can use another player's number on an offline-mode server. **Fails closed:** if AuthMe is installed but its API cannot be read, phones stay locked (never open to everyone). Servers without AuthMe are unaffected.
 - **Not supported:** Folia (`folia-supported: false`) and `/reload`. Restart the server instead.
 - **Saving:** the plugin saves in the background and cannot detect `/save-all flush`. It saves everything when the server (or plugin) stops.
@@ -117,7 +117,7 @@ Things that differ on Paper:
   [Configuration](Configuration)). Anything you typed into `_leia_me` is not kept.
 - The mod was renamed from "BlockPhone" before release. If an old `<world>/blockphone/` folder or `config/blockphone-server.json` exists, the
   mod renames it for you on startup.
-- Mixing versions: the 1.8.0 server works with clients from 1.0.2-beta on (older clients simply don't get the new features: 1.7 clients keep voice-only calls, voice messages arrive as a short text asking to update, a clip reaches a 1.5 client as a picture, and 1.4 clients don't see group invites), and a newer client
+- Mixing versions: a 1.8 server works with clients from 1.0.2-beta on (older clients simply don't get the new features: 1.7 clients keep voice-only calls, voice messages arrive as a short text asking to update, a clip reaches a 1.5 client as a picture, and 1.4 clients don't see group invites), and a newer client
   on an older server hides what that server can't do. A new MAJOR version (2.0.0) would be the one that breaks this. The Paper plugin always has
   the same version number as the mod.
 - If you go back to an older version after 1.3, photos that players deleted but that were still in chats show up in their gallery again (nothing breaks).

@@ -5,7 +5,7 @@ photos and short video clips, a map with live location, voice calls, a public ph
 
 This wiki is written for **server owners first** (setup, config, commands, privacy), then for players.
 
-> Current version: **1.6.0**. Author: **Migzu**.
+> Current version: **1.8.2**. Author: **Migzu**.
 
 ## Start here
 
@@ -40,43 +40,12 @@ Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.1
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>
 - Bugs and ideas: <https://github.com/MigzuLCS/handyphone/issues>
 
-## New: Minecraft 1.21.11
+## What's new
 
-HandyPhone 1.6.0 now runs on **Fabric 1.21.11** and **NeoForge 1.21.11**, with every feature (clips included), besides **NeoForge 1.21.1** and **Forge 1.20.1**.
-Server and players use the same Minecraft version and loader. Setup: [Server Setup](Server-Setup).
+- **1.8:** video calls, a tour for every app, BlueMap terrain on the Map, live scroll.in and options for server owners to limit the Map.
+- **1.7:** voice messages, ringtones and sound modes, and the Weather and Music apps.
 
-## New in 1.6: video clips
-
-The Camera has a **Video** mode: players record clips of up to **15 seconds** with the game's sound and, with Simple Voice Chat, the voices of the people
-nearby. Clips live in the Gallery (with their own quota), can be sent in chats and groups, and play right inside scroll.in posts. An animated GIF dragged
-into the game becomes a silent clip.
-
-- For players: [Features](Features#video-clips).
-- For owners: the clip options are in [Configuration](Configuration#video-clips); removing one is [`/handyphone clip remove`](Commands-and-Permissions#clip-remove);
-  what a clip records (including voices) is explained in [Moderation and Privacy](Moderation-and-Privacy#video-clips).
-
-Players on 1.5 or older still get messages and posts that contain a clip: they just see the clip's thumbnail as a photo.
-
-## New in 1.5: groups with invites, profile photos, wallpapers
-
-- **Groups work with invites:** creating a group invites people, and nobody is added without accepting. Groups have an owner. See [Features](Features#messages).
-- **Profile photos** for players and groups, cropped by the server; the server owner decides whether pictures from the computer are allowed
-  (`avatarAllowComputerPhotos`, see [Configuration](Configuration#profile-photos)).
-- **Wallpapers** (ready-made or any photo), a welcome tour the first time the phone is pulled out, notification dots next to the hotbar, a pixel-art hand
-  cursor and a Gallery split by day. In December the phone dresses up for the holidays.
-- `feedPhotoSource` now defaults to `any` on new servers.
-
-## New in 1.4: scroll.in
-
-**scroll.in** is a public photo feed for your server. Players post photos they took with the phone's Camera, with a caption; everyone on the
-server sees them, likes them and comments. The author shows up by their **Minecraft name, never their phone number**, and a post never says where
-the photo was taken.
-
-- For players: how it works in [Features](Features#scrollin).
-- For owners: turn it off or limit it in [Configuration](Configuration#scrollin); reports and removal in
-  [Commands and Permissions](Commands-and-Permissions#post-remove) and [Moderation and Privacy](Moderation-and-Privacy#scrollin-reports-and-removal).
-
-Players and the server both need 1.4. On an older server the scroll.in icon simply doesn't appear.
+How everything works: [Features](Features). Every version so far: [Roadmap](Roadmap#-already-out).
 
 ## Support
 

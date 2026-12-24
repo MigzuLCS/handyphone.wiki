@@ -1,7 +1,7 @@
 # Migzu's HandyPhone
 
 **A real 3D phone in every player's hand, made for multiplayer servers.** Players press **Z** and pull out a phone: messages and group chats,
-photos and short video clips, a map with live location, voice calls, a public photo feed for the server (**scroll.in**) and more. The server stores everything and stays in charge; the client only draws and captures.
+photos and short video clips, a map with live location, voice and video calls, a public photo feed for the server (**scroll.in**) and more. The server stores everything and stays in charge; the client only draws and captures.
 
 This wiki is written for **server owners first** (setup, config, commands, privacy), then for players.
 
@@ -34,9 +34,9 @@ Not supported: Bedrock; Folia and `/reload` on Paper; the Paper plugin on 1.21.1
 
 ## Downloads
 
-- Modrinth: coming soon (the project is still under review there)
 - CurseForge (mod): <https://www.curseforge.com/minecraft/mc-mods/handyphone>
-- Paper plugin: **available on Modrinth soon** (until the Modrinth project is approved there is no download link)
+- Modrinth (mod and Paper plugin): <https://modrinth.com/mod/handyphone> (use this link: it doesn't show up in Modrinth's search yet)
+- CurseForge (Paper plugin): <https://www.curseforge.com/minecraft/bukkit-plugins/handyphone-server-plugin>
 - Source snapshots per version (code is visible, All Rights Reserved): <https://github.com/MigzuLCS/handyphone>
 - Bugs and ideas: <https://github.com/MigzuLCS/handyphone/issues>
 

@@ -24,6 +24,7 @@ Have an idea? **[Suggest it on GitHub](https://github.com/MigzuLCS/handyphone/is
 - Phone cases and colors.
 - Map support for Dynmap, besides squaremap and BlueMap.
 - A shared notes and checklist app.
+- A calculator and a calendar.
 - A flashlight: a quick toggle that lights up dark places and turns on the flash on the phone in your hand.
 - Use the phone in your offhand, keeping your main hand free.
 - **Custom keybinds** for the phone (open, expand, take a photo, scroll, go back), changeable in Controls, and a choice of whether the phone opens expanded or in your hand.
